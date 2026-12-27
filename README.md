@@ -39,7 +39,7 @@ Download from the [Releases page](https://github.com/tebjan/autobahn/releases).
 | --- | --- | --- |
 | Windows (x64) | [Latest `.exe`](https://github.com/tebjan/autobahn/releases/latest) | Alpha |
 | Linux (x64) | [Latest `.AppImage` / `.deb`](https://github.com/tebjan/autobahn/releases/latest) | Alpha |
-| macOS | Coming soon | |
+| macOS | [Releases page](https://github.com/tebjan/autobahn/releases/latest) | Alpha |
 
 New here? Read [What is Autobahn?](https://autolocal.app/guides/what-is-autobahn/) to see how the app works and what it does for you.
 

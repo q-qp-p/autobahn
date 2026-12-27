@@ -113,10 +113,9 @@ async function listDownloads(place) {
     const list = (mine) => element('ul', {}, ...files.filter((file) => (file.system === own) === mine).map((file) => element('li', {},
       element('a', { className: mine ? 'btn' : 'btn quiet', href: file.link },
         element('strong', { textContent: mine ? `Download for ${file.system}` : file.system }), element('span', { textContent: file.detail })))));
-    const soon = files.some((file) => file.system === 'macOS') ? '' : 'The macOS version is coming soon. ';
     const notes = element('a', { href: release.html_url, target: '_blank', rel: 'noopener', textContent: 'Release notes' });
     place.replaceChildren(...[list(true), list(false)].filter((part) => part.children.length),
-      element('p', {}, `Version ${release.tag_name.replace(/^v/, '')}. ${soon}`, notes));
+      element('p', {}, `Version ${release.tag_name.replace(/^v/, '')}. `, notes));
   } catch {
     // No connection, GitHub's hourly limit or an unexpected answer: the button to the release page is still there.
   } finally {

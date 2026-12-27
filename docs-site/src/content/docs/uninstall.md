@@ -1,6 +1,6 @@
 ---
 title: Uninstall
-description: Remove Autobahn from Windows or Linux and choose whether to keep or delete your data.
+description: Remove Autobahn from Windows, macOS or Linux and choose whether to keep or delete your data.
 ---
 
 You can uninstall Autobahn at any time. Your chats, settings and models stay on your computer unless you choose to delete them.
@@ -12,6 +12,16 @@ You can uninstall Autobahn at any time. Your chats, settings and models stay on 
 3. To delete your data too, select **Delete the application data**. Deleted data can't be restored.
 
 Windows asks for administrator rights along the way.
+
+## macOS
+
+Run this command in Terminal, and then move Autobahn from the **Applications** folder to the Trash:
+
+```sh
+"$HOME/Library/Application Support/Autobahn/bin/autobahn" uninstall
+```
+
+To delete your data too, add `--purge` to the command. Deleted data can't be restored.
 
 ## Linux
 

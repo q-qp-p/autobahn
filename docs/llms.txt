@@ -10,7 +10,7 @@ Autobahn is a complete, privacy-focused local AI infrastructure that runs on you
 - Privacy first: local models run on your own computer and conversations stay on your device. No usage counts or hardware details leave on their own.
 - Continuous improvement: benchmarks and contributions from the community help Autobahn recommend the AI models that get more done in less time on your computer.
 
-- Systems: Windows and Linux. The macOS version is coming soon.
+- Systems: Windows, macOS and Linux.
 - Download: https://github.com/tebjan/autobahn/releases/latest
 - Where the AI runs: the models you install answer on your own computer, and your conversations are saved there.
 - What leaves your devices: Web searches, websites and services Autobahn uses for you, benchmark results, messages and reports you send us, model downloads and update checks. A model from an online provider receives your chat.
