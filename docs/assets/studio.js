@@ -75,6 +75,56 @@ for (const link of document.querySelectorAll('.mail')) {
   for (const kind of ['mouseenter', 'focus', 'click']) link.addEventListener(kind, reveal, { once: true });
 }
 
+// The download page asks GitHub for the latest release and shows a button for every file, the visitor's own system first and
+// in the accent colour (founder, 27 December 2026). A new system appears as soon as its file is in the release. When GitHub
+// does not answer, the written button to the release page stays, so nothing here may remove it before the list is complete.
+const INSTALLERS = [['.exe', 'Windows', 'Installer'], ['.dmg', 'macOS', 'Intel'], ['.deb', 'Linux', 'Ubuntu and Debian'], ['.AppImage', 'Linux', 'AppImage'], ['.apk', 'Android', 'APK']];
+
+// The visitor's system by its name in INSTALLERS, or '' when there is no file for it. Android also says "Linux", and an iPad
+// says "Mac", so the order of the questions matters.
+function visitorSystem() {
+  const agent = navigator.userAgent;
+  if (/Android/.test(agent)) return 'Android';
+  if (/iPhone|iPad|CrOS/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1)) return '';
+  if (/Windows/.test(agent)) return 'Windows';
+  if (/Mac/.test(agent)) return 'macOS';
+  return /Linux/.test(agent) ? 'Linux' : '';
+}
+
+function element(tag, properties, ...children) {
+  const made = Object.assign(document.createElement(tag), properties);
+  made.append(...children);
+  return made;
+}
+
+async function listDownloads(place) {
+  const page = place.querySelector('a').href;
+  place.classList.add('waiting');
+  try {
+    const answer = await fetch(page.replace('://github.com/', '://api.github.com/repos/'), { signal: AbortSignal.timeout(6000) });
+    const release = await answer.json();
+    // Files the app itself uses for updates have other endings and are not for visitors.
+    const files = INSTALLERS.flatMap(([ending, system, kind]) => release.assets.filter((file) => file.name.endsWith(ending)).map((file) => {
+      const arm = /aarch64|arm64/i.test(file.name);
+      return { system, link: file.browser_download_url, detail: `${system === 'macOS' && arm ? 'Apple silicon' : arm ? `${kind}, ARM` : kind}, ${Math.round(file.size / 1048576)} MB` };
+    }));
+    if (!files.length) return;
+    const own = visitorSystem();
+    const list = (mine) => element('ul', {}, ...files.filter((file) => (file.system === own) === mine).map((file) => element('li', {},
+      element('a', { className: mine ? 'btn' : 'btn quiet', href: file.link },
+        element('strong', { textContent: mine ? `Download for ${file.system}` : file.system }), element('span', { textContent: file.detail })))));
+    const soon = files.some((file) => file.system === 'macOS') ? '' : 'The macOS version is coming soon. ';
+    const notes = element('a', { href: release.html_url, target: '_blank', rel: 'noopener', textContent: 'Release notes' });
+    place.replaceChildren(...[list(true), list(false)].filter((part) => part.children.length),
+      element('p', {}, `Version ${release.tag_name.replace(/^v/, '')}. ${soon}`, notes));
+  } catch {
+    // No connection, GitHub's hourly limit or an unexpected answer: the button to the release page is still there.
+  } finally {
+    place.classList.remove('waiting');
+  }
+}
+if (get('downloads')) listDownloads(get('downloads'));
+
 // Commands and instructions can be copied in one click.
 for (const block of document.querySelectorAll('.code')) {
   const button = document.createElement('button');
