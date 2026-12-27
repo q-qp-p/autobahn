@@ -4,6 +4,17 @@
 const root = document.documentElement;
 const get = (id) => document.getElementById(id);
 
+// Visit counter (founder, 27 December 2026: "can we gather how people reach us?"): Cloudflare Web Analytics, free and
+// without cookies. Public site only, so staging and local previews are never counted. The privacy page names what it
+// records (site/pages.py, legal); change that sentence together with this.
+if (location.hostname === 'autolocal.app') {
+  const counter = document.createElement('script');
+  counter.type = 'module';
+  counter.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  counter.dataset.cfBeacon = '{"token": "77e97134d79b4a9db885369a81647dff"}';
+  document.head.append(counter);
+}
+
 // Named choices show their own picture and caption. One set per `data-viewer`.
 document.addEventListener('click', (event) => {
   const choice = event.target.closest('[data-show]');
