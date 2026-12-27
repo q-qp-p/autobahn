@@ -8,7 +8,7 @@
 
 <h3 align="center">Autobahn makes your computer the most productive local AI workstation.</h3>
 
-<p align="center"><a href="https://tebjan.github.io/autobahn/"><strong>Visit the Autobahn website</strong></a></p>
+<p align="center"><a href="https://autolocal.app/"><strong>Visit the Autobahn website</strong></a></p>
 
 <p align="center">
   Get things done on your machine, powered by the fastest AI inference engine on Windows, macOS and Linux.
@@ -41,7 +41,7 @@ Download from the [Releases page](https://github.com/tebjan/autobahn/releases).
 | Linux (x64) | [Latest `.AppImage` / `.deb`](https://github.com/tebjan/autobahn/releases/latest) | Alpha |
 | macOS | Coming soon | |
 
-New here? Read [What is Autobahn?](https://tebjan.github.io/autobahn/guides/what-is-autobahn/) to see how the app works and what it does for you.
+New here? Read [What is Autobahn?](https://autolocal.app/guides/what-is-autobahn/) to see how the app works and what it does for you.
 
 ## Easy, helpful and productive
 

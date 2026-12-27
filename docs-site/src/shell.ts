@@ -1,6 +1,6 @@
 // The main site's header, footer and picture dialog, read from its generated privacy page when the docs are built.
 // Why: one source for navigation, logo, theme switch and legal links. Copying them would let the two sites drift apart.
-// The privacy page is used because it marks no menu entry as the current page. Its links already start with /autobahn/.
+// The privacy page is used because it marks no menu entry as the current page. Its links already start at the top of the domain.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 

@@ -4,8 +4,8 @@
 
 ## Documentation Sets
 
-- [Abridged documentation](https://tebjan.github.io/autobahn/docs/llms-small.txt): a compact version of the documentation for Autobahn, with non-essential content removed
-- [Complete documentation](https://tebjan.github.io/autobahn/docs/llms-full.txt): the full documentation for Autobahn
+- [Abridged documentation](https://autolocal.app/docs/llms-small.txt): a compact version of the documentation for Autobahn, with non-essential content removed
+- [Complete documentation](https://autolocal.app/docs/llms-full.txt): the full documentation for Autobahn
 
 ## Notes
 

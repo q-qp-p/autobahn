@@ -1,13 +1,13 @@
 {
   "name": "Autobahn",
   "short_name": "Autobahn",
-  "start_url": "/autobahn/",
-  "scope": "/autobahn/",
+  "start_url": "/",
+  "scope": "/",
   "display": "browser",
   "background_color": "#f2f1ee",
   "theme_color": "#f2f1ee",
   "icons": [
-    {"src": "/autobahn/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/autobahn/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
   ]
 }

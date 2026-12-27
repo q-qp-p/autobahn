@@ -7,7 +7,7 @@ To get started, you install the app, download an AI model and ask for something.
 
 ## Installation
 
-1. Download Autobahn from the [download page](https://tebjan.github.io/autobahn/get/).
+1. Download Autobahn from the [download page](https://autolocal.app/get/).
 2. Open the downloaded file and follow the steps on the screen.
 
 Autobahn runs on Windows and Linux. During setup, your computer asks once for administrator rights.
