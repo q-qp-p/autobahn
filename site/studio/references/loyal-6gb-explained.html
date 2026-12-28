@@ -1,0 +1,58 @@
+<h2>Overview</h2>
+<div class="table" tabindex="0" role="region" aria-label="Part"><table><thead><tr><th scope="col">Part</th><th scope="col">Loyal 6GB</th></tr></thead><tbody><tr><th scope="row">Publisher</th><td>Loyal AI</td></tr>
+<tr><th scope="row">Release</th><td>December 6, 2026</td></tr>
+<tr><th scope="row">Base model</th><td>Qwen3.8-27B</td></tr>
+<tr><th scope="row">Parameters</th><td>26.90 billion</td></tr>
+<tr><th scope="row">Download size</th><td>6.16 GB in one GGUF file; the same model takes 53.8 GB at 16 bits</td></tr>
+<tr><th scope="row">Context</th><td>Up to 262,144 tokens</td></tr>
+<tr><th scope="row">Supported software</th><td>A patched version of llama.cpp or the Loyal app for Mac</td></tr>
+<tr><th scope="row">Status</th><td>First checkpoint; Loyal is still training the model</td></tr></tbody></table></div>
+
+<h2>Compression</h2>
+<p>Almost every weight in the model has one of three values: minus one, zero or plus one. This format is called ternary, and it needs much less space than 16-bit weights. Loyal also stores the weights in a rotated form. The engine must apply a matching step when it loads the file, so Loyal provides a patch for llama.cpp.</p>
+
+<h2>Memory</h2>
+<p>The 6.16 GB contain only the weights of the model. Your conversation needs additional memory, called the KV cache, which grows with the context. If the model and the conversation don't fit in memory, use a smaller value for <code>--ctx-size</code>.</p>
+
+<h2>Install with llama.cpp</h2>
+<p>These steps are for an NVIDIA graphics card and a Linux terminal. You need Git, CMake, a C++ compiler and the CUDA toolkit.</p>
+<ol class="steps"><li>Create a folder named <code>loyal-6gb</code>. From the <a target="_blank" rel="noopener" href="https://huggingface.co/LoyalAI/loyal-6gb/tree/main">model page</a>, download <code>loyal-6gb.gguf</code> into it.</li>
+<li>Create the folder <code>runtime</code> inside it and add the two files <code>llama-cpp-base-commit.txt</code> and <code>llama-cpp-explicit-post.patch</code> from the same page.</li>
+<li>Open a terminal in the folder that contains <code>loyal-6gb</code> and build llama.cpp:<div class="code"><pre><code>git clone https://github.com/ggml-org/llama.cpp &amp;&amp; cd llama.cpp
+git checkout $(cat ../loyal-6gb/runtime/llama-cpp-base-commit.txt)
+git apply ../loyal-6gb/runtime/llama-cpp-explicit-post.patch
+cmake -B build -DGGML_CUDA=ON &amp;&amp; cmake --build build -j --target llama-server</code></pre></div></li>
+<li>Start the server:<div class="code"><pre><code>./build/bin/llama-server --model ../loyal-6gb/loyal-6gb.gguf --alias loyal \
+  --ctx-size 262144 --gpu-layers 99 --flash-attn on --jinja --reasoning-format deepseek \
+  --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --presence-penalty 1.5 \
+  --host 127.0.0.1 --port 8080</code></pre></div></li>
+<li>Open <code>http://127.0.0.1:8080</code> in your browser.</li></ol>
+<p>To run the model without a graphics card, leave out <code>-DGGML_CUDA=ON</code> and set <code>--gpu-layers 0</code>.</p>
+
+<h2>Ollama and LM Studio</h2>
+<p>The model's page on Hugging Face shows start commands for Ollama, LM Studio and other programs. Hugging Face creates these commands automatically. Loyal only describes the patched version of llama.cpp.</p>
+
+<h2>Presence penalty</h2>
+<p>The presence penalty is a setting that stops the model from repeating words. For conversations with tool calls, Loyal recommends a value of 1.5. If the model changes names, IDs or code that it should repeat exactly, use a lower value, down to 0.</p>
+
+<h2>Test results</h2>
+<p>Loyal published the scores in this table. The scores for the 16-bit version of Qwen 3.8 27B come from a whitepaper by PrismML. A higher score is better.</p>
+<div class="table" tabindex="0" role="region" aria-label="Test"><table><thead><tr><th scope="col">Test</th><th scope="col">Loyal 6GB</th><th scope="col">Qwen 3.8 27B</th></tr></thead><tbody><tr><th scope="row">IFEval, following instructions</th><td data-label="Loyal 6GB">91.8</td><td data-label="Qwen 3.8 27B">91.3</td></tr>
+<tr><th scope="row">IFBench, following new rules</th><td data-label="Loyal 6GB">75.9</td><td data-label="Qwen 3.8 27B">71.0</td></tr>
+<tr><th scope="row">BFCL v3, calling tools</th><td data-label="Loyal 6GB">76.2</td><td data-label="Qwen 3.8 27B">71.2</td></tr>
+<tr><th scope="row">BFCL v4, tools and memory</th><td data-label="Loyal 6GB">75.0</td><td data-label="Qwen 3.8 27B">70.8</td></tr>
+<tr><th scope="row">τ²-bench, solving customer problems</th><td data-label="Loyal 6GB">82.4</td><td data-label="Qwen 3.8 27B">80.6</td></tr>
+<tr><th scope="row">τ³-bench, completing tasks</th><td data-label="Loyal 6GB">84.2</td><td data-label="Qwen 3.8 27B">72.8</td></tr></tbody></table></div>
+<ul class="points"><li>For τ²-bench, Loyal converted the ternary weights to BF16, a 16-bit format, and set the presence penalty to 1.5.</li>
+<li>BFCL v4 has several parts. In the part with long conversations and tools, Loyal 6GB scores 53.0.</li></ul>
+
+<h2>Missing results</h2>
+<p>Loyal hasn't published the speed of the model in tokens per second. There are also no results for coding, for math tests such as GSM8K or for perplexity. We haven't tested the model ourselves.</p>
+
+<h2>Loyal app</h2>
+<p>The Loyal app for Macs with Apple silicon also includes Loyal 6GB. You need an invitation to use the app. A Windows version is in beta, and Loyal plans versions for iPhone, iPad, Android and Linux.</p>
+
+<h2>Model selection in Autobahn</h2>
+<p>We measure the speed and math accuracy of AI models on different graphics cards and publish the results in our <a href="/benchmarks/">benchmarks</a>. Autobahn uses those results to suggest a model for your computer.</p>
+<p><a href="/guides/which-local-ai-engine/" class="more">Which local AI engine fits my computer?</a></p>
+<p><a href="/get/" class="more">Get Autobahn</a></p>

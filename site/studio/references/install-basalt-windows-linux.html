@@ -1,0 +1,78 @@
+<h2>Requirements</h2>
+<div class="table" tabindex="0" role="region" aria-label="Part"><table><thead><tr><th scope="col">Part</th><th scope="col">Requirement</th></tr></thead><tbody><tr><th scope="row">Graphics card</th><td>NVIDIA RTX 50 or another card of the Blackwell generation</td></tr>
+<tr><th scope="row">NVIDIA driver</th><td>Version 580 or newer; on Linux 580.95.05 or newer</td></tr>
+<tr><th scope="row">Windows</th><td>Windows 10 version 1903 or newer, 64-bit</td></tr>
+<tr><th scope="row">Linux</th><td>64-bit x86 with AVX2 and glibc 2.38, for example Ubuntu 24.04</td></tr>
+<tr><th scope="row">CUDA</th><td>The cuBLAS library from CUDA 13</td></tr>
+<tr><th scope="row">Python</th><td>Version 3.12 to 3.14; the tool uv installs it if necessary</td></tr>
+<tr><th scope="row">Storage</th><td>34.4 GB for the model in this guide</td></tr></tbody></table></div>
+<p>If the model is larger than your graphics memory, Basalt keeps a part of it in main memory. A card with 32 GB can hold all experts of this model.</p>
+<p>The steps on this page are for PCs with an Intel or AMD processor. For DGX Spark and RTX Spark, use the <code>arm64</code> download and Basalt's <a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/blob/v0.11.0/docs/arm64.md">Arm64 guide</a>.</p>
+
+<h2>Install on Windows</h2>
+<p>Basalt doesn't have an installer. You unpack an archive and set it up in the terminal.</p>
+<ol class="steps"><li>Open PowerShell and run <code>nvidia-smi</code>. It shows your graphics card and the driver version.</li>
+<li>Install <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, then open a new PowerShell window:<div class="code"><pre><code>powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;</code></pre></div></li>
+<li>Download the file with <code>windows-x64</code> in its name from Basalt's <a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/releases/latest">latest release</a> and extract it.</li>
+<li>Open NVIDIA's <a target="_blank" rel="noopener" href="https://developer.download.nvidia.com/compute/cuda/redist/libcublas/windows-x86_64/">cuBLAS folder</a> and download a zip with <code>x86_64-13</code> in its name. Copy <code>cublas64_13.dll</code> and <code>cublasLt64_13.dll</code> from its <code>bin&#92;x64</code> folder next to <code>basalt.exe</code>. If the CUDA 13 toolkit is installed, skip this step.</li>
+<li>Open PowerShell in the extracted folder, where <code>bin</code> and <code>pyproject.toml</code> are, and run:<div class="code"><pre><code>uv sync
+.\bin\basalt.exe doctor</code></pre></div></li>
+<li>Read the result of <code>doctor</code> and fix every check that failed. You can ignore a warning about FFmpeg if you don't use video.</li>
+<li>Open the <a target="_blank" rel="noopener" href="https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/main">model page</a> and download <code>Qwen4-35B-A3B-NVFP4.basalt</code> (34.4 GB). Create a folder named <code>models</code> next to the <code>bin</code> folder and move the file there.</li>
+<li>Create the file <code>basalt_config.json</code> next to <code>pyproject.toml</code>. For the content, see the section Settings file on this page.</li>
+<li>Start the server:<div class="code"><pre><code>.\bin\basalt.exe serve --config basalt_config.json</code></pre></div></li></ol>
+
+<h2>Install on Linux</h2>
+<ol class="steps"><li>Run <code>nvidia-smi</code> to see your graphics card and the driver version, and <code>ldd --version</code> to see the glibc version.</li>
+<li>Install the <a target="_blank" rel="noopener" href="https://developer.nvidia.com/cuda-downloads">CUDA 13 toolkit</a> or its cuBLAS package. If <code>doctor</code> does not find cuBLAS later, add the folder with <code>libcublas.so.13</code> to <code>LD_LIBRARY_PATH</code>.</li>
+<li>Install uv, then open a new terminal:<div class="code"><pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre></div></li>
+<li>Download the file with <code>linux-x64</code> in its name from Basalt's <a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/releases/latest">latest release</a>, then unpack and check it:<div class="code"><pre><code>tar xzf basalt-v0.11.0-linux-x64.tar.gz
+cd basalt-v0.11.0-linux-x64
+uv sync
+./bin/basalt doctor</code></pre></div></li>
+<li>Read the result of <code>doctor</code> and fix every check that failed. You can ignore a warning about FFmpeg if you don't use video.</li>
+<li>Open the <a target="_blank" rel="noopener" href="https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/main">model page</a> and download <code>Qwen4-35B-A3B-NVFP4.basalt</code> (34.4 GB). Create a folder named <code>models</code> next to the <code>bin</code> folder and move the file there.</li>
+<li>Create the file <code>basalt_config.json</code> next to <code>pyproject.toml</code>. For the content, see the section Settings file on this page.</li>
+<li>Start the server:<div class="code"><pre><code>./bin/basalt serve --config basalt_config.json</code></pre></div></li></ol>
+
+<h2>Settings file</h2>
+<div class="code"><pre><code>{
+  &quot;version&quot;: 2,
+  &quot;models&quot;: [{&quot;model&quot;: &quot;models/Qwen4-35B-A3B-NVFP4.basalt&quot;, &quot;alias&quot;: &quot;qwen4&quot;, &quot;gpu&quot;: 0, &quot;kv&quot;: &quot;int8&quot;, &quot;max-context&quot;: 8192}],
+  &quot;server&quot;: {&quot;port&quot;: 8080}
+}</code></pre></div>
+<p>In this example, the context is 8,192 tokens. For longer conversations, increase the value of <code>max-context</code>.</p>
+
+<h2>Web console</h2>
+<p>To open the console, go to <code>http://127.0.0.1:8080</code> in your browser. It shows the status of the model, its speed and the current requests. The console also has a chat with Salty, an assistant that knows the Basalt guides and the status of your server. Salty can also suggest changes to your settings.</p>
+<p>Other programs can connect to <code>http://127.0.0.1:8080/v1</code> with the model name <code>qwen4</code>. To stop the server, press Ctrl+C in the terminal.</p>
+
+<h2>Two graphics cards</h2>
+<p>Basalt can split Qwen4-35B-A3B and Mistral 5 Nano across two Blackwell cards. Two cards with 16 GB each can hold the whole model from this guide. To use both cards, start the server with this command:</p>
+<div class="code"><pre><code>./bin/basalt serve models/Qwen4-35B-A3B-NVFP4.basalt --gpu 0,1 --gpu-mode tensor --kv int8</code></pre></div>
+<p>In PowerShell, replace <code>./bin/basalt</code> with <code>.&#92;bin&#92;basalt.exe</code>.</p>
+
+<h2>Long conversations</h2>
+<p>With the option <code>--kv-disk</code>, Basalt stores the older part of a long conversation on your drive and needs less main memory. For Qwen4-35B-A3B, this requires <code>--kv int8</code>, a <code>--kv-resident</code> value of at least 20480 and only one active conversation. The last word of the command is the name of the storage folder.</p>
+<div class="code"><pre><code>./bin/basalt serve models/Qwen4-35B-A3B-NVFP4.basalt --max-context 131072 --kv int8 --kv-resident 20480 --kv-disk kv</code></pre></div>
+
+<h2>Other hardware</h2>
+<div class="table" tabindex="0" role="region" aria-label="Hardware"><table><thead><tr><th scope="col">Hardware</th><th scope="col">Engines</th></tr></thead><tbody><tr><th scope="row">NVIDIA RTX 50</th><td>Basalt. Autobahn installs it in one click when it is the best engine for your card.</td></tr>
+<tr><th scope="row">NVIDIA RTX 40</th><td>Basalt, installed by Autobahn in one click on Windows</td></tr>
+<tr><th scope="row">NVIDIA RTX 30</th><td><a target="_blank" rel="noopener" href="https://github.com/Betelgeuse-AI/Betelgeuse">Betelgeuse</a> for cards with 12 GB or more, or Strata on <a href="/guides/install-strata-windows/">Windows</a> and <a href="/guides/install-strata-linux/">Linux</a></td></tr>
+<tr><th scope="row">AMD Radeon</th><td>Strata, for the cards in its <a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata/blob/main/docs/AMD_HIP.md">AMD guide</a></td></tr>
+<tr><th scope="row">Mac</th><td><a href="/guides/install-strata-mac/">Strata</a> or <a target="_blank" rel="noopener" href="https://github.com/incoai/splash">Splash</a></td></tr></tbody></table></div>
+
+<h2>Troubleshooting</h2>
+<div class="table" tabindex="0" role="region" aria-label="Problem"><table><thead><tr><th scope="col">Problem</th><th scope="col">Solution</th></tr></thead><tbody><tr><th scope="row">The terminal shows <code>version 'GLIBC_2.38' not found</code>.</th><td>Your Linux version is too old, for example Ubuntu 22.04. Use Ubuntu 24.04 or the <a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/blob/v0.11.0/docs/platforms.md#container-image">container image</a>.</td></tr>
+<tr><th scope="row"><code>doctor</code> doesn't find cuBLAS.</th><td>On Windows, copy the two DLL files next to <code>basalt.exe</code>. On Linux, add the folder with <code>libcublas.so.13</code> to <code>LD_LIBRARY_PATH</code>.</td></tr>
+<tr><th scope="row">uv doesn't find <code>pyproject.toml</code>.</th><td>Open the terminal in the folder that contains <code>bin</code> and <code>pyproject.toml</code>.</td></tr>
+<tr><th scope="row">Basalt doesn't find the settings file.</th><td>Windows may have saved the file as <code>basalt_config.json.txt</code>. Show the file extensions and rename the file.</td></tr>
+<tr><th scope="row">The model repeats its answers without end on Linux.</th><td>Update the NVIDIA driver to version 615.71.09 or newer. Earlier 615 versions cause this problem.</td></tr>
+<tr><th scope="row">The model doesn't load on Windows although memory is free.</th><td>Increase the size of the Windows page file. Windows counts graphics memory and main memory together.</td></tr></tbody></table></div>
+
+<h2>Updates</h2>
+<p>To update Basalt, download the new archive and repeat the terminal setup.</p>
+<p><a href="/compare/autobahn-vs-basalt/" class="more">Autobahn and Basalt compared</a></p>
+<p><a href="/guides/which-local-ai-engine/" class="more">Engines for other graphics cards</a></p>
+<p><a href="/get/" class="more">Get Autobahn</a></p>

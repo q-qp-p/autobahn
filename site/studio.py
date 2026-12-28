@@ -5,6 +5,8 @@ import re
 from html import escape
 from pathlib import Path
 
+import studio_articles
+
 
 SOURCE = Path(__file__).parent / "studio"
 STYLESHEET = '  <link rel="stylesheet" href="/assets/studio-pages.css">'
@@ -91,5 +93,6 @@ def build(out):
                 head = head.replace("</head>", INSTALLER + "\n</head>")
         path.write_text(head + content + foot, encoding="utf-8", newline="\n")
 
+    studio_articles.build(out, STYLESHEET)
     for asset in ("studio.css", "studio-pages.css", "installer.js"):
         (out / "assets" / asset).write_bytes((SOURCE / asset).read_bytes())

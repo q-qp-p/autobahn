@@ -1,0 +1,169 @@
+{
+  "setup": {
+    "title": "Set up your first model",
+    "lead": "Open Autobahn and choose one of the models it suggests for your computer. Autobahn downloads the model and installs the engine that runs it.",
+    "photo": "keyboard",
+    "links": {"/get/": "Get Autobahn", "/guides/hardware-fit/": "Check model sizes"},
+    "sections": {
+      "What should I try first?": "Paste in a short email and ask for a two-sentence reply. Then add the rest of the thread. Does the draft change when the model has more context?",
+      "Can I change models?": "Yes. You can keep your first model when you install another. Give both the same email and see which reply needs less editing."
+    }
+  },
+  "what-is-autobahn": {
+    "title": "What is Autobahn?",
+    "lead": "Autobahn is a desktop app that runs AI models on your computer. You can chat with a model, give it files to work with or use it from another app.",
+    "photo": "workstation",
+    "links": {"/guides/setup/": "Set up a model", "/docs/": "Read the documentation"},
+    "sections": {
+      "Where does the work happen?": "You can run a model on your desktop and chat from a laptop or phone over an encrypted connection. Coding tools can connect to the same model through Autobahn’s local server.",
+      "What can I automate?": "Try a morning brief. Connect your calendar, tell Autobahn which appointments to include and set a schedule. Once you approve the workflow, it can run on its own.",
+      "What can the assistant change?": "The assistant asks before it edits a file or sends an email in a chat. Choose Strict to review each step. You can see what the assistant did in the chat.",
+      "Where are my chats saved?": "Autobahn saves chats on your computer. Online models receive the text you send them. Uninstalling the app leaves your chats, models and settings on disk."
+    }
+  },
+  "cost": {
+    "title": "What does local AI cost?",
+    "lead": "There’s no fee per question when you run a model locally. Your costs come from the computer, the space for model files and the electricity it uses.",
+    "photo": "laptop-edge",
+    "links": {"/compare/local-vs-cloud/": "Compare local and cloud AI", "/guides/hardware-fit/": "Check model sizes"},
+    "sections": {
+      "Using a computer you own": "Try a small model first. A model file can take several gigabytes, and keeping two versions means storing both. Autobahn can reuse compatible files you already have.",
+      "Buying a new computer": "If you only ask a few questions a week, a cloud plan may cost less. Compare the price of the hardware with what you spend on subscriptions in a year."
+    }
+  },
+  "privacy": {
+    "title": "Is local AI private?",
+    "lead": "A local model reads your prompt and writes its answer on your computer. If you choose an online model, its provider receives the conversation.",
+    "photo": "keyboard",
+    "links": {"/features/private-ai/": "Privacy in Autobahn"},
+    "sections": {
+      "What goes online?": "A web search sends a query to a search service. Connected apps, such as email, use their own services. Autobahn also connects for model downloads, updates and reports you choose to send.",
+      "Before sharing a document": "Choose a local model and check which tools the assistant can use. Web search is on by default. You can turn it off under Tools in Settings."
+    }
+  },
+  "what-can-local-ai-do": {
+    "title": "What can local AI do?",
+    "lead": "Start with a task you already do by hand. Give Autobahn two offers, for example, and ask which costs less once you include delivery.",
+    "links": {"/features/": "Explore features", "/guides/documents/": "Compare documents"},
+    "sections": {
+      "Catch up on email": "Connect your inbox and ask which messages still need a reply. Pick one and have Autobahn draft an answer with the delivery date from the thread.",
+      "Plan a day": "Give the assistant your appointments and a deadline. Ask it to find a quiet hour for a draft and leave time to get to your next meeting.",
+      "Fill in a form": "Open a form in the browser and point Autobahn to the document with the details. Review the entries before sending it.",
+      "Write a weekly update": "Ask for a summary of your project notes each Friday. Tell the assistant which folder to read and what your team needs to know."
+    }
+  },
+  "personal-assistant": {
+    "title": "Plan your day with Autobahn",
+    "lead": "Give the assistant your fixed appointments, then tell it what else needs to get done. It can plan around a calendar you connect or a list you paste into chat.",
+    "links": {"/features/personal-assistant/": "Personal assistants"},
+    "sections": {
+      "Give it a constraint": "“I have calls at 10 and 2. Find an hour to review the proposal before the second call. Keep lunchtime free.”",
+      "Make it a routine": "If you like the plan, schedule a morning briefing. Tell your assistant which calendar to check and how much time to leave between calls."
+    }
+  },
+  "documents": {
+    "title": "Find dates and amounts in documents",
+    "lead": "Give a local model a document and ask for the passage behind its answer. It’s much easier to check a date when you can see the sentence it came from.",
+    "photo": "notebook",
+    "links": {"/guides/context/": "Working with long documents"},
+    "sections": {
+      "Find a deadline": "“When does this agreement renew? Quote the clause that sets the notice period and give me its page number.” Check the quote against the original.",
+      "Compare two offers": "“List the price, delivery fee and exclusions for each offer. Leave a blank if the document doesn’t say.” Check the totals before deciding."
+    }
+  },
+  "writing": {
+    "title": "Turn notes into a draft",
+    "lead": "Paste your notes into chat. Tell the model who will read the draft and what you want them to do next.",
+    "photo": "notebook",
+    "links": {"/features/create/": "Writing with Autobahn"},
+    "sections": {
+      "Give it a brief": "“Write a short update for the client. Open with the new delivery date. If my notes leave something out, ask me.”",
+      "Edit for your reader": "Point to the line that sounds off. Ask for a plainer version, or share a paragraph you’ve written and ask the model to match its tone."
+    }
+  },
+  "learning": {
+    "title": "Make a quiz from your notes",
+    "lead": "Give the model a page of notes and ask it to wait for your answer before showing the next question.",
+    "photo": "notebook",
+    "links": {"/guides/quality/": "Check an answer"},
+    "sections": {
+      "Test your recall": "“Ask me five questions, one at a time. Use only these notes. After each answer, show me the line that explains it.”",
+      "Try a different example": "If you miss a question, ask the model to explain the idea with a familiar example. Check the explanation against your course material."
+    }
+  },
+  "coding": {
+    "title": "Write and edit code with local AI",
+    "lead": "A local model can explain an unfamiliar function, suggest a change or draft a test. You can use it in chat or connect a coding agent.",
+    "photo": "workstation",
+    "links": {"/guides/install-with-ai-agent/": "Connect a coding agent", "/benchmarks/": "Compare model speeds"},
+    "sections": {
+      "Start with a failing test": "Share the test, the error and the function it calls. Ask which input causes the failure. Run the test again after reviewing the proposed fix.",
+      "Use your editor’s agent": "Claude Code, Codex and OpenCode can use models through Autobahn. It saves your previous connection settings so you can switch back."
+    }
+  },
+  "speed": {
+    "title": "How fast is local AI?",
+    "lead": "A model can take a while to start answering a long question and still write the reply quickly. The benchmarks measure those two speeds separately.",
+    "photo": "workstation",
+    "links": {"/benchmarks/": "Compare speeds", "/benchmarks/start/": "Test your computer"},
+    "sections": {
+      "Waiting for the first word": "The model has to read your prompt first. Look at input speed if you often work with long reports or paste a lot of code.",
+      "Waiting for the rest": "Answer speed tells you how many tokens the model writes per second. A token can be a word or part of one. Compare models on the same hardware."
+    }
+  },
+  "quality": {
+    "title": "How good are local AI answers?",
+    "lead": "Try a question you can check. A model that gets a calculation right may still miss a deadline buried in a long email.",
+    "photo": "keyboard",
+    "links": {"/models/": "Compare models", "/benchmarks/method/": "How we test"},
+    "sections": {
+      "Test your own task": "Give two models the same email thread. Ask for the deadline and the sentence that sets it. Compare each answer with the original.",
+      "Read the math score": "The GSM8K score tells you what percentage of grade school math problems a model solved. It says little about how well the model edits a draft or summarizes an email."
+    }
+  },
+  "context": {
+    "title": "Working with long documents",
+    "lead": "A model’s context is the text it can work with at once. The document, earlier messages and the answer all take up part of that space.",
+    "photo": "notebook",
+    "links": {"/benchmarks/": "Compare input speeds", "/guides/hardware-fit/": "Check memory"},
+    "sections": {
+      "Why does the first word take longer?": "The model reads the document before it replies. If you only need one clause, give it the relevant section and compare the wait.",
+      "What if the document is too long?": "Start a new chat to free up space from earlier messages. If the file still won’t fit, split it by chapter and ask the same question about each one."
+    }
+  },
+  "which-local-ai-engine": {
+    "title": "Which local AI engine fits my computer?",
+    "lead": "Find your graphics card or Mac chip in the table. Check the operating system and memory requirements before choosing an engine.",
+    "photo": "workstation"
+  },
+  "loyal-6gb-explained": {
+    "title": "What is Loyal 6GB?",
+    "lead": "Loyal 6GB packs 27 billion parameters into a 6.16 GB file. It needs a patched version of llama.cpp and extra memory for your chat.",
+    "photo": "laptop-edge"
+  },
+  "install-with-ai-agent": {
+    "title": "Install Autobahn with a coding agent",
+    "lead": "Copy the prompt into Claude Code, Codex or another coding agent on the computer where you want to install Autobahn.",
+    "photo": "keyboard"
+  },
+  "install-strata-mac": {
+    "title": "Install Strata on a Mac",
+    "lead": "You’ll need an Apple silicon Mac running macOS 15 or later. Use the disk image for the desktop app or install Strata from Terminal.",
+    "photo": "laptop-edge"
+  },
+  "install-strata-windows": {
+    "title": "Install Strata on Windows",
+    "lead": "Choose the Windows installer for the desktop app. If you prefer the command line, you can install Strata from PowerShell.",
+    "photo": "workstation"
+  },
+  "install-strata-linux": {
+    "title": "Install Strata on Linux",
+    "lead": "Use the terminal to install Strata on Linux, or download the AppImage if you want a desktop app.",
+    "photo": "keyboard"
+  },
+  "install-basalt-windows-linux": {
+    "title": "Install Basalt on Windows or Linux",
+    "lead": "This setup uses Python, a CUDA library and a 34 GB model. Check your graphics card and free disk space before downloading the files.",
+    "photo": "workstation"
+  }
+}

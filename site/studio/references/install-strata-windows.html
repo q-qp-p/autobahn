@@ -1,0 +1,35 @@
+<h2>Requirements</h2>
+<div class="table" tabindex="0" role="region" aria-label="Part"><table><thead><tr><th scope="col">Part</th><th scope="col">Requirement</th></tr></thead><tbody><tr><th scope="row">Windows</th><td>Windows 10 or 11, 64-bit</td></tr>
+<tr><th scope="row">Graphics card</th><td>NVIDIA RTX or a supported AMD Radeon card (<a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata/blob/main/docs/AMD_HIP.md">list of AMD cards</a>)</td></tr>
+<tr><th scope="row">NVIDIA driver</th><td>Version 580 or newer; older NVIDIA cards use the CUDA 12 package</td></tr>
+<tr><th scope="row">Storage</th><td>11.49 GB for Qwen4-35B-A3B in the Compact pack</td></tr></tbody></table></div>
+
+<h2>Desktop app</h2>
+<ol class="steps"><li>Open Strata's <a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata/releases/latest">latest release</a> and download the file that ends in <code>windows-x64-setup.exe</code>.</li>
+<li>Run the file. Strata installs for your user account and doesn't need administrator rights.</li>
+<li>Open Strata and download the engine that it shows for your graphics card.</li>
+<li>Select a model and start a chat.</li></ol>
+
+<h2>Install with PowerShell</h2>
+<div class="code"><pre><code>irm -TimeoutSec 120 https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex</code></pre></div>
+<p>Open a new terminal to start Strata.</p>
+<div class="code"><pre><code>strata launch</code></pre></div>
+<p>Other programs can connect to Strata at <code>http://127.0.0.1:8080</code>.</p>
+
+<h2>Model packs</h2>
+<p>Strata offers Qwen4-35B-A3B in several sizes, called packs. Choose the pack for the memory of your graphics card.</p>
+<div class="table" tabindex="0" role="region" aria-label="Graphics memory"><table><thead><tr><th scope="col">Graphics memory</th><th scope="col">Pack</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">12 GB</th><td data-label="Pack">Compact</td><td data-label="Size">11.49 GB</td></tr>
+<tr><th scope="row">24 GB</th><td data-label="Pack">Balanced</td><td data-label="Size">22.64 GB</td></tr>
+<tr><th scope="row">32 GB</th><td data-label="Pack">Ultra</td><td data-label="Size">28.08 GB</td></tr></tbody></table></div>
+<p>Every pack starts on a card with 6 GB of memory. With more graphics memory, the model runs faster.</p>
+
+<h2>Troubleshooting</h2>
+<div class="table" tabindex="0" role="region" aria-label="Problem"><table><thead><tr><th scope="col">Problem</th><th scope="col">Solution</th></tr></thead><tbody><tr><th scope="row">PowerShell doesn't recognize <code>strata</code>.</th><td>Open a new terminal window. The old window doesn't know the command yet.</td></tr>
+<tr><th scope="row">The engine doesn't start on an NVIDIA card.</th><td>Update the graphics driver to version 580 or newer.</td></tr>
+<tr><th scope="row">A model is already running with other settings.</th><td>Run <code>strata launch --restart</code>. This stops the running model and its current answers.</td></tr>
+<tr><th scope="row">You want to check the settings before the start.</th><td>Run <code>strata launch --plan</code>. It shows the planned steps and doesn't change anything.</td></tr></tbody></table></div>
+
+<h2>Updates</h2>
+<p>To update Strata, run <code>strata update</code>. To see the changes first, run <code>strata update --check</code>.</p>
+<p><a href="/guides/which-local-ai-engine/" class="more">Engines for other graphics cards</a></p>
+<p><a href="/get/" class="more">Get Autobahn</a></p>

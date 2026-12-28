@@ -33,27 +33,27 @@ Autobahn sets up local AI models and inference engines on Windows, macOS and Lin
 
 ## Guides
 
-- [Which local AI engine fits my computer?](https://autolocal.app/guides/which-local-ai-engine/): The right engine depends on your graphics card and your operating system. The table shows the engines for each graphics card. Autobahn can also select and install the best engine for you.
-- [Install Autobahn with your AI agent](https://autolocal.app/guides/install-with-ai-agent/): Paste a prompt into Claude Code, Codex or another coding agent, and it installs Autobahn for you.
-- [How to install Strata on Windows](https://autolocal.app/guides/install-strata-windows/): You can install Strata with the installer from its latest release or with one command in PowerShell.
-- [How to install Strata on Linux](https://autolocal.app/guides/install-strata-linux/): You can install Strata with one command in the terminal or use the AppImage with the desktop app.
-- [How to install Strata on a Mac](https://autolocal.app/guides/install-strata-mac/): You can install Strata with the dmg file from its latest release. It needs an M1 chip or newer and macOS 15 or newer.
-- [How to install Basalt on Windows and Linux](https://autolocal.app/guides/install-basalt-windows-linux/): This guide describes every step for NVIDIA RTX 50 cards. Autobahn can also install the best engine for your PC in one click.
-- [What is Loyal 6GB?](https://autolocal.app/guides/loyal-6gb-explained/): Loyal 6GB is a language model with 27 billion parameters in a 6.16 GB file. It needs a patched version of llama.cpp.
-- [What is Autobahn?](https://autolocal.app/guides/what-is-autobahn/): Autobahn is your own private AI infrastructure. It recommends a model and an engine for your hardware. All your computers, your phone and your other programs can use this AI over a private network. The built-in assistants draft your emails, fill in forms and work with your files.
-- [What can local AI do?](https://autolocal.app/guides/what-can-local-ai-do/): Local AI can draft your emails, plan your day, fill in forms, work with your documents and run repeated tasks on a schedule. The AI model runs on your own computer.
-- [What does a personal AI assistant do?](https://autolocal.app/guides/personal-assistant/): A personal AI assistant plans your day, drafts your emails and fills in your forms. It works with your files and accounts, and it remembers what you tell it.
-- [Can local AI read my documents?](https://autolocal.app/guides/documents/): Yes. Local AI can sum up a report, explain a passage and find dates and amounts. Your file stays on your computer.
-- [Can local AI help me write?](https://autolocal.app/guides/writing/): Yes. Local AI turns notes into a draft, changes the tone of a text, and translates or shortens it. Your text stays on your computer.
-- [Can I learn with local AI?](https://autolocal.app/guides/learning/): Yes. Local AI explains a subject step by step, gives examples and creates practice questions from your own material.
-- [Can local AI write code?](https://autolocal.app/guides/coding/): Yes. A local AI model can explain, write and change code. Coding agents such as Claude Code, Codex and OpenCode can use it too.
-- [Is local AI private?](https://autolocal.app/guides/privacy/): Yes, if the AI model runs on your own computer. Your text isn't sent to an AI provider. Online services that you connect have their own privacy policies.
-- [What does local AI cost?](https://autolocal.app/guides/cost/): There is no fee per request. You pay for the computer, the electricity and the storage space for the models.
-- [How good are local AI answers?](https://autolocal.app/guides/quality/): Local AI models are good at everyday writing, summaries, explanations and code. The largest cloud models are still better at very difficult problems.
-- [Can local AI work with long documents?](https://autolocal.app/guides/context/): Yes. The memory of your computer determines how many pages the AI can read at one time. Autobahn sets this up for your hardware automatically.
-- [How fast is local AI?](https://autolocal.app/guides/speed/): On a good gaming laptop, modern AI models write faster than you can read. Most laptops with a dedicated graphics card are fast enough for everyday work.
+- [Which local AI engine fits my computer?](https://autolocal.app/guides/which-local-ai-engine/): Find your graphics card or Mac chip in the table. Check the operating system and memory requirements before choosing an engine.
+- [Install Autobahn with a coding agent](https://autolocal.app/guides/install-with-ai-agent/): Copy the prompt into Claude Code, Codex or another coding agent on the computer where you want to install Autobahn.
+- [Install Strata on Windows](https://autolocal.app/guides/install-strata-windows/): Choose the Windows installer for the desktop app. If you prefer the command line, you can install Strata from PowerShell.
+- [Install Strata on Linux](https://autolocal.app/guides/install-strata-linux/): Use the terminal to install Strata on Linux, or download the AppImage if you want a desktop app.
+- [Install Strata on a Mac](https://autolocal.app/guides/install-strata-mac/): You’ll need an Apple silicon Mac running macOS 15 or later. Use the disk image for the desktop app or install Strata from Terminal.
+- [Install Basalt on Windows or Linux](https://autolocal.app/guides/install-basalt-windows-linux/): This setup uses Python, a CUDA library and a 34 GB model. Check your graphics card and free disk space before downloading the files.
+- [What is Loyal 6GB?](https://autolocal.app/guides/loyal-6gb-explained/): Loyal 6GB packs 27 billion parameters into a 6.16 GB file. It needs a patched version of llama.cpp and extra memory for your chat.
+- [What is Autobahn?](https://autolocal.app/guides/what-is-autobahn/): Autobahn is a desktop app that runs AI models on your computer. You can chat with a model, give it files to work with or use it from another app.
+- [What can local AI do?](https://autolocal.app/guides/what-can-local-ai-do/): Start with a task you already do by hand. Give Autobahn two offers, for example, and ask which costs less once you include delivery.
+- [Plan your day with Autobahn](https://autolocal.app/guides/personal-assistant/): Give the assistant your fixed appointments, then tell it what else needs to get done. It can plan around a calendar you connect or a list you paste into chat.
+- [Find dates and amounts in documents](https://autolocal.app/guides/documents/): Give a local model a document and ask for the passage behind its answer. It’s much easier to check a date when you can see the sentence it came from.
+- [Turn notes into a draft](https://autolocal.app/guides/writing/): Paste your notes into chat. Tell the model who will read the draft and what you want them to do next.
+- [Make a quiz from your notes](https://autolocal.app/guides/learning/): Give the model a page of notes and ask it to wait for your answer before showing the next question.
+- [Write and edit code with local AI](https://autolocal.app/guides/coding/): A local model can explain an unfamiliar function, suggest a change or draft a test. You can use it in chat or connect a coding agent.
+- [Is local AI private?](https://autolocal.app/guides/privacy/): A local model reads your prompt and writes its answer on your computer. If you choose an online model, its provider receives the conversation.
+- [What does local AI cost?](https://autolocal.app/guides/cost/): There’s no fee per question when you run a model locally. Your costs come from the computer, the space for model files and the electricity it uses.
+- [How good are local AI answers?](https://autolocal.app/guides/quality/): Try a question you can check. A model that gets a calculation right may still miss a deadline buried in a long email.
+- [Working with long documents](https://autolocal.app/guides/context/): A model’s context is the text it can work with at once. The document, earlier messages and the answer all take up part of that space.
+- [How fast is local AI?](https://autolocal.app/guides/speed/): A model can take a while to start answering a long question and still write the reply quickly. The benchmarks measure those two speeds separately.
 - [Can my computer run local AI?](https://autolocal.app/guides/hardware-fit/)
-- [How does Autobahn set up AI?](https://autolocal.app/guides/setup/): Autobahn installs the best engine and the best AI model for your PC in one click and keeps both up to date.
+- [Set up your first model](https://autolocal.app/guides/setup/): Open Autobahn and choose one of the models it suggests for your computer. Autobahn downloads the model and installs the engine that runs it.
 
 ## Measurements
 
