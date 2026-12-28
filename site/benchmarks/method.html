@@ -1,0 +1,28 @@
+<main id="main">
+  <nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/benchmarks/">Benchmarks</a></nav>
+  <nav aria-label="Performance topics" class="section-nav"><a aria-current="page" href="/benchmarks/">Benchmarks</a><a href="/hardware/">Hardware</a><a href="/models/">Models</a><a href="/compare/">Compare</a></nav>
+  <header class="scene head slim">
+    <img alt="A sunlit oak desk with a monitor, keyboard and lamp by a window" data-photo="workstation" fetchpriority="high" height="1000" sizes="(max-width: 1512px) 92vw, 1360px" src="/assets/workstation-small.webp" srcset="/assets/workstation-small.webp 900w, /assets/workstation.webp 1500w" style="object-position:50% 40%" width="1500">
+    <div class="scene-copy">
+      <h1>How we measure</h1>
+      <p>We time how fast each model reads a long document and writes an answer. We test math accuracy separately.</p>
+    </div>
+  </header>
+  <section class="section evidence-section">
+    <section class="contribute">
+      <h2>Benchmark your computer</h2>
+      <p>Results you share help us recommend models for computers like yours.</p>
+      <a class="btn quiet" href="/benchmarks/start/">Benchmark my computer</a>
+    </section>
+    <div class="prose">
+      <h2>Speed on long documents</h2>
+      <p>Each row shows one model on one graphics card. Our latest speed tests use documents of roughly 16,000 tokens and run one request at a time.</p>
+      <p>Input speed tells you how fast the model reads the document. Answer speed tells you how fast it writes back. We measure both in tokens per second. A token can be a word or part of one.</p>
+      <p>Open a result to see the engine, test date and number of runs. The reports don’t specify the output limit or how the runs were combined. Weight precision can vary between models.</p>
+      <h2>Math accuracy</h2>
+      <p>The desktop benchmark tests speed. For math, we report the percentage of problems the model solved correctly on GSM8K, a set of grade school math problems. “Not measured” means we have no score for that result.</p>
+      <h2>Other workloads</h2>
+      <p>The broader test suite covers conversation, writing, code editing and structured answers. Input bands include 512, 4K and 16K tokens. The suite can run 1, 2, 4, 6, 8 or 16 requests at once, depending on the test and the computer.</p>
+    </div>
+  </section>
+</main>
