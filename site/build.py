@@ -1,6 +1,5 @@
 """Build the public, static Autobahn website from its reviewed editorial data."""
 
-import argparse
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -271,19 +270,4 @@ def main():
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--studio-performance", action="store_true",
-                        help="Build just the performance views from the published Studio pages")
-    parser.add_argument("--studio", action="store_true",
-                        help="Build Studio pages and performance views from public content")
-    args = parser.parse_args()
-    if args.studio or args.studio_performance:
-        import performance
-        rows = performance.build(OUT)
-        if args.studio:
-            import studio
-            studio.build(OUT, rows)
-            import discovery
-            discovery.build(OUT)
-    else:
-        main()
+    main()

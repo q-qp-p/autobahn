@@ -74,14 +74,4 @@
   <url><loc>https://autolocal.app/benchmarks/muse-glimmer-1-5-30b-rtx-pro-6000-blackwell-server/</loc></url>
   <url><loc>https://autolocal.app/benchmarks/qwen3-8-27b-rtx-5090-laptop/</loc></url>
   <url><loc>https://autolocal.app/benchmarks/qwen4-35b-a3b-rtx-5090-laptop/</loc></url>
-  <url><loc>https://autolocal.app/engine/</loc></url>
-  <url><loc>https://autolocal.app/hardware/12gb-vram/</loc></url>
-  <url><loc>https://autolocal.app/hardware/16gb-vram/</loc></url>
-  <url><loc>https://autolocal.app/hardware/24gb-vram/</loc></url>
-  <url><loc>https://autolocal.app/hardware/6gb-vram/</loc></url>
-  <url><loc>https://autolocal.app/hardware/8gb-vram/</loc></url>
-  <url><loc>https://autolocal.app/hardware/apple-m4/</loc></url>
-  <url><loc>https://autolocal.app/hardware/cpu-only/</loc></url>
-  <url><loc>https://autolocal.app/hardware/rtx-3060/</loc></url>
-  <url><loc>https://autolocal.app/hardware/rtx-4090/</loc></url>
 </urlset>
