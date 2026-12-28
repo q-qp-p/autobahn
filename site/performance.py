@@ -50,7 +50,8 @@ def measurement(key, body, devices):
 
 def build(out):
     files = {path.parent.relative_to(out).as_posix(): path
-             for topic in TOPICS for path in sorted((out / topic).rglob("index.html"))}
+             for topic in TOPICS for path in sorted((out / topic).rglob("index.html"))
+             if 'class="discovery"' not in path.read_text(encoding="utf-8")}
     devices = [route.split("/")[1] for route in files if route.startswith("hardware/")]
     titles, rows, pages = {}, [], {}
     for route, path in files.items():

@@ -1,0 +1,117 @@
+/* Studio hardware guides */
+.discovery {--gap:clamp(34px,6.1vw,96px);--edge:1px solid var(--line);font-size:16px}
+.discovery [hidden] {display:none!important}
+.discovery :is(input,select):focus-visible {outline:2px solid var(--pop);outline-offset:3px}
+.discovery :is(select,input) {font:inherit;color:var(--fg);border:var(--edge);background:var(--raised);border-radius:9px;min-height:44px;padding:8px 13px}
+.hardware-story,.engine-head {margin-top:clamp(34px,3.8vw,60px)}
+.guide-head h1 {font-size:clamp(38px,4.35vw,62px);letter-spacing:-.057em;line-height:1.04}
+.guide-head p {font-size:clamp(16px,1.35vw,19px);margin-top:16px;max-width:70ch;line-height:1.55}
+.discovery h2 {font-size:clamp(23px,2.1vw,32px);line-height:1.15;letter-spacing:-.04em}
+.fit-grid,.hardware-story,.engine-head {display:grid;grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr);gap:var(--gap);align-items:center}
+.fit-form label,.fit-name {font-size:15px;display:block;font-weight:550;margin-bottom:8px}
+.fit-form select {display:block;width:100%;appearance:none;padding-right:40px;background-image:linear-gradient(45deg, transparent 50%, var(--muted) 50%),linear-gradient(135deg, var(--muted) 50%, transparent 50%);background-position:calc(100% - 21px) center,calc(100% - 15px) center;background-size:6px 6px;background-repeat:no-repeat}
+.fit-name {margin-top:23px}
+.memory-picks {display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--control)}
+.memory-picks button {flex:1;min-height:36px;font-size:14px;font-weight:500;line-height:1.2;border-radius:7px;letter-spacing:-.01em;white-space:nowrap}
+.memory-picks button[aria-pressed=false]:hover {color:var(--pop)}
+.fit-answer {margin-top:22px;line-height:1.5}
+.fit-answer p {min-height:3em}
+.fit-answer .more {display:inline-block;margin-top:9px;font-size:15px}
+.fit-grid:not(.interactive) .fit-form>:is(label, select, .fit-name, .memory-picks) {display:none}
+.find-memory {margin-top:20px;font-size:14px;color:var(--muted)}
+.discovery summary {cursor:pointer}
+.find-memory p {margin-top:9px}
+.fit-cta {margin-top:32px;display:flex;align-items:center;flex-wrap:wrap;gap:18px 26px;font-size:15px}
+.fit-cta .btn {min-height:45px;padding:10px 21px;background:var(--fg);color:var(--bg);border-radius:var(--radius);font-size:15px}
+.fit-cta .btn:hover {background:var(--pop);text-decoration:none}
+.size-panel {background:var(--raised);box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 10%,transparent);border-radius:16px;padding:clamp(21px,2.3vw,36px);font-variant-numeric:tabular-nums;--shadebar:color-mix(in srgb,var(--muted) 9%,transparent)}
+.chart-title,.size-key {display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.chart-title {justify-content:space-between}
+.discovery .chart-title select {min-height:36px;font-size:14px;cursor:pointer;padding:5px 10px;border-radius:8px}
+.discovery .chart-title :is(h2,h3) {font-size:clamp(20px,1.75vw,25px);font-weight:500;line-height:1.15;letter-spacing:-.04em}
+.size-key,.size-panel p {color:var(--muted);font-size:13px}
+.weight-rows {margin:24px 0 18px}
+.weight-rows li {display:grid;grid-template-columns:6.25em minmax(0,1fr) 4.7em;gap:12px;align-items:center;min-height:44px;font-size:15px}
+.weight-name {font-weight:500;letter-spacing:-.02em;text-decoration:underline;text-decoration-color:var(--line)}
+.weight-name:hover {color:var(--pop)}
+.weight-rows li>span {text-align:right}
+.weight-track {height:13px;background:var(--shadebar);display:flex;border-radius:3px;position:relative}
+.weight-track i {background:var(--ice);border-radius:3px}
+.weight-track b,.over-key::before {background:repeating-linear-gradient(130deg,var(--muted) 0 1px,transparent 1px 4px);opacity:.62}
+.weight-track::after,.limit-key::before {content:"";background:var(--fg);width:2px}
+.weight-track::after {position:absolute;left:var(--limit);top:-16px;bottom:-16px;transform:translateX(-1px)}
+.weight-rows li:first-child .weight-track::after {top:-8px}
+.weight-rows li:last-child .weight-track::after {bottom:-8px}
+.size-key span {display:flex;align-items:center;gap:8px}
+.size-key span::before {content:"";height:13px}
+.over-key::before {width:20px}
+.size-panel p {border-top:var(--edge);padding-top:16px;margin-top:18px;max-width:none;line-height:1.5}
+.machine-library,.guide-body {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);border-top:var(--edge);margin-top:clamp(36px,4.1vw,68px);padding-top:clamp(30px,3.8vw,60px)}
+.machine-library h2,.guide-body h2 {margin-bottom:18px}
+.machine-library li {border-top:var(--edge)}
+.machine-library a {padding:12px 3px;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.machine-library a::after {content:"";width:6px;height:6px;border:solid var(--muted);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.machine-library a:hover {color:var(--pop);text-decoration:none}
+.guide-body p {line-height:1.62}
+.guide-references {margin-top:32px;padding-top:18px;border-top:var(--edge);font-size:15px;color:var(--muted)}
+.guide-references .links {margin-top:14px;row-gap:12px}
+.guide-references summary {font-weight:500;min-height:32px}
+.discovery summary:hover {color:var(--pop)}
+.hardware-story h1 {font-size:clamp(38px,3.8vw,56px)}
+.engine-head {grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:5%}
+.engine-head img {width:100%;aspect-ratio:1.56;object-fit:cover;border-radius:15px}
+:root[data-theme=dark] .engine-head img {filter:brightness(.76)}
+.engine-table,.engine-faq {margin-top:clamp(44px,5vw,76px);scroll-margin-top:30px}
+.table-top {display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px}
+.table-top label {flex:none}
+.table-top label span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.table-top input[type=search] {font-size:14px;width:255px}
+.engine-table table {border-collapse:collapse;text-align:left;width:100%;font-size:15px;line-height:1.55;table-layout:fixed}
+.engine-table :is(th,td) {border-bottom:var(--edge);padding:15px 20px 15px 0;vertical-align:top}
+.engine-table :is(th,td):last-child {padding-right:0}
+.engine-table th {font-weight:550}
+.engine-table thead th {font-size:14px;color:var(--muted);padding:7px 0 10px}
+.engine-table th:first-child {width:24%}
+.engine-table th:nth-child(2) {width:27%}
+.engine-table td {color:var(--ink)}
+.engine-table a,.engine-faq a {color:var(--pop);text-decoration:underline;text-decoration-color:var(--line)}
+.engine-table>p {font-size:14px;max-width:85ch;margin-top:15px;color:var(--muted)}
+.engine-faq {display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);column-gap:var(--gap);align-items:start;border-top:var(--edge);padding-top:32px}
+.engine-faq details {grid-column:2;border-bottom:var(--edge);padding:17px 0}
+.engine-faq details:first-of-type {padding-top:0}
+.engine-faq summary {font-weight:500;font-size:17px;letter-spacing:-.02em}
+.engine-faq p {margin-top:12px;line-height:1.6}
+@media(max-width:980px) {
+  .discovery {--gap:30px}
+  .weight-rows li {font-size:14px;gap:8px}
+  .memory-picks {gap:2px}
+  .memory-picks button {font-size:13px}
+}
+@media(max-width:780px) {
+  .guide-head h1,.hardware-story h1 {font-size:clamp(34px,7vw,46px)}
+  .fit-grid,.hardware-story,.engine-head,.machine-library,.guide-body,.engine-faq {grid-template-columns:minmax(0,1fr);gap:28px}
+  .fit-cta {margin-top:22px;gap:14px 20px}
+  .fit-answer p {min-height:0}
+  .size-panel {padding:20px}
+  .engine-head img {aspect-ratio:2}
+  .engine-faq {row-gap:0}
+  .engine-faq h2 {margin-bottom:24px}
+  .engine-faq details {grid-column:1}
+  .table-top {display:block}
+  .table-top label {display:block;margin-top:18px}
+  .table-top input[type=search] {width:100%}
+  .engine-table table,.engine-table tbody,.engine-table td,.engine-table th:first-child {display:block;width:100%}
+  .engine-table thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .engine-table tbody tr:not([hidden]) {display:block;padding:14px 0;border-top:var(--edge)}
+  .engine-table tbody :is(td,th) {border:0;padding:0}
+  .engine-table tbody td:last-child {color:var(--muted);font-size:14px;margin-top:5px}
+}
+@media(max-width:410px) {
+  .memory-picks button {font-size:12px}
+  .weight-rows li {font-size:13px}
+  .size-panel {padding:17px 14px}
+  .chart-title {gap:6px}
+  .discovery .chart-title :is(h2,h3) {font-size:17px}
+  .discovery .chart-title select {padding:5px 7px}
+  .size-key {gap:8px 12px;font-size:12px}
+}

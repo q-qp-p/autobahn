@@ -43,6 +43,7 @@ def guide_directory(out):
     if published != links.keys():
         raise ValueError(f"Check the Studio guide list: {sorted(published ^ links.keys())}")
     html.extend(['  </div>', '</main>'])
+    html.insert(-1, '  <p class="engine-link"><a class="more" href="/engine/">How Autobahn runs AI on your computer</a></p>')
     return "\n".join(html), links
 
 

@@ -1,0 +1,203 @@
+{
+  "6gb-vram": {
+    "title": "Local AI with 6 GB of VRAM",
+    "summary": "Start with Qwen3 4B. Its 2.5 GB file leaves more room for your chat than the 5.03 GB file for Qwen3 8B.",
+    "memory": 6,
+    "question": "Will a 6 GB model fit?",
+    "answer": "Even a model named Loyal 6GB needs 6.16 GB for the weights alone. The engine needs memory too.",
+    "test": "Ask for a reply to one email, then add the rest of the thread. If the wait gets too long, shorten the thread.",
+    "links": [
+      [
+        "Loyal 6GB requirements",
+        "/guides/loyal-6gb-explained/"
+      ],
+      [
+        "Long documents",
+        "/guides/context/"
+      ]
+    ],
+    "second": "Try a short email"
+  },
+  "8gb-vram": {
+    "title": "Local AI with 8 GB of VRAM",
+    "summary": "For Qwen3 8B, try the 5.03 GB download. The 8.71 GB version already exceeds the memory on your card.",
+    "memory": 8,
+    "question": "What does 8B mean?",
+    "answer": "The model has eight billion parameters. The file size depends on how they’re stored. Q4_K_M is the smaller version here. Q8_0 takes more space.",
+    "test": "Ask about one paragraph, then the whole document. How long do you wait for the first word? Check whether the answer is still accurate.",
+    "links": [
+      [
+        "Qwen3 8B files",
+        "https://huggingface.co/Qwen/Qwen3-8B-GGUF/tree/main"
+      ],
+      [
+        "How context uses memory",
+        "/guides/context/"
+      ]
+    ],
+    "second": "Try a longer prompt"
+  },
+  "12gb-vram": {
+    "title": "Local AI with 12 GB of VRAM",
+    "summary": "Try Qwen3 8B for long documents. For shorter questions, compare it with Qwen3 14B.",
+    "memory": 12,
+    "question": "Why start with 8B?",
+    "answer": "The 8B download is almost 4 GB smaller. That leaves more memory for the text you want the model to read.",
+    "test": "Give both models the same contract and ask when it renews. If both get the date right, see which one finds it faster.",
+    "links": [
+      [
+        "RTX 3060 versions",
+        "/hardware/rtx-3060/"
+      ],
+      [
+        "Checking answers",
+        "/guides/quality/"
+      ]
+    ],
+    "second": "Does 14B help?"
+  },
+  "16gb-vram": {
+    "title": "Local AI with 16 GB of VRAM",
+    "summary": "Try Qwen3 14B for a short chat. Its 9 GB file leaves room for text, but a long document can still fill the card.",
+    "memory": 16,
+    "question": "Why did my chat slow down?",
+    "answer": "Many engines keep earlier messages in memory to save work. That cache grows as you add text, even when the model stays the same.",
+    "test": "Ask the same question in a new chat. If it runs out of memory with a long document attached, reduce the context length.",
+    "links": [
+      [
+        "How the cache works",
+        "https://huggingface.co/docs/transformers/main/en/kv_cache"
+      ],
+      [
+        "Memory on a Mac",
+        "/hardware/apple-m4/"
+      ]
+    ],
+    "second": "Try a fresh chat"
+  },
+  "24gb-vram": {
+    "title": "Local AI with 24 GB of VRAM",
+    "summary": "For short questions, try Qwen3 32B. Its 19.8 GB download takes up most of a 24 GB card.",
+    "memory": 24,
+    "question": "When does 14B make sense?",
+    "answer": "The 14B file is 9 GB. That leaves more memory for a long document or several chats.",
+    "test": "Two cards with 24 GB can have very different power limits. When you compare results, check the exact GPU and whether it’s a laptop or desktop card.",
+    "links": [
+      [
+        "Desktop RTX 4090",
+        "/hardware/rtx-4090/"
+      ],
+      [
+        "RTX 5090 Laptop results",
+        "/hardware/rtx-5090-laptop/"
+      ]
+    ],
+    "second": "What affects speed?"
+  },
+  "rtx-3060": {
+    "title": "Local AI on an RTX 3060",
+    "summary": "Desktop RTX 3060 cards come with 8 or 12 GB of memory. Check yours before you download a model.",
+    "memory": 12,
+    "question": "Which card do I have?",
+    "answer": "In Windows Task Manager, open Performance, then GPU. Look for dedicated GPU memory. On Linux, run nvidia-smi. Laptop and Ti models have different specs.",
+    "test": "Try Qwen3 8B on the 8 GB card. With 12 GB, compare it with Qwen3 14B on a question you can check.",
+    "links": [
+      [
+        "NVIDIA specs",
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/"
+      ],
+      [
+        "8 GB guide",
+        "/hardware/8gb-vram/"
+      ],
+      [
+        "12 GB guide",
+        "/hardware/12gb-vram/"
+      ]
+    ],
+    "second": "Which model should I try?",
+    "sizes": [
+      8,
+      12
+    ]
+  },
+  "rtx-4090": {
+    "title": "Local AI on an RTX 4090",
+    "summary": "The desktop RTX 4090 has 24 GB of graphics memory. Try Qwen3 32B for short questions or 14B for longer documents.",
+    "memory": 24,
+    "question": "Which engine works?",
+    "answer": "Strata supports RTX 40 cards on Windows and Linux. Check that it supports your model too. The laptop 4090 has different specs.",
+    "test": "Run the benchmark on your own PC. To compare engines, use the same model file and context length for both runs.",
+    "links": [
+      [
+        "NVIDIA specs",
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/"
+      ],
+      [
+        "24 GB guide",
+        "/hardware/24gb-vram/"
+      ]
+    ],
+    "second": "How fast is my card?"
+  },
+  "apple-m4": {
+    "title": "Local AI on an M4 Mac",
+    "summary": "On a 16 GB Mac, try Qwen3 8B first. Your model shares memory with macOS and your apps.",
+    "memory": 16,
+    "type": "mac",
+    "question": "How much memory do I have?",
+    "answer": "Choose About This Mac from the Apple menu. Find Memory and select that amount in the chart.",
+    "test": "Ask the model to summarize a document you know well. If your Mac slows down, check Memory Pressure in Activity Monitor. If it stays high, try a smaller model.",
+    "links": [
+      [
+        "Mac mini specs",
+        "https://support.apple.com/en-us/121555"
+      ],
+      [
+        "Activity Monitor",
+        "https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac"
+      ],
+      [
+        "Strata for Mac",
+        "/guides/install-strata-mac/"
+      ]
+    ],
+    "second": "Is the model too big?",
+    "sizes": [
+      8,
+      16,
+      24,
+      32,
+      48,
+      64
+    ]
+  },
+  "cpu-only": {
+    "title": "Local AI without a graphics card",
+    "summary": "You can run a model on your CPU using system memory. Start with Qwen3 4B and time a reply.",
+    "memory": 16,
+    "type": "cpu",
+    "question": "What do I need?",
+    "answer": "llama.cpp runs GGUF models on a CPU. Check that it supports the model you choose, and leave enough RAM for your other apps.",
+    "test": "If you wait a long time for the first word, send a shorter prompt. If the rest of the reply is slow too, try a smaller model.",
+    "links": [
+      [
+        "llama.cpp",
+        "https://github.com/ggml-org/llama.cpp"
+      ],
+      [
+        "Reading speed tests",
+        "/benchmarks/method/"
+      ]
+    ],
+    "second": "Where’s the delay?",
+    "sizes": [
+      8,
+      16,
+      24,
+      32,
+      48,
+      64
+    ]
+  }
+}

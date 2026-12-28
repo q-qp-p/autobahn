@@ -6,6 +6,10 @@ The public website is generated into `docs/` from this folder. Run `python site/
 
 Run `python site/build.py --studio` to rebuild the Studio pages and performance views using the checked-in public data. Edit the page content and styles in `site/studio/` and the descriptions in `site/studio.py`. The renderer reuses the existing Studio document head, navigation, footer and theme in `docs/`. The shared header, responsive widths and selected controls live in `site/studio/studio.css`. To update the benchmark instructions or measurement notes, edit the corresponding template in `site/benchmarks/`.
 
+## Hardware and engine guides
+
+Use the full Studio command above to generate these pages. The hardware finder uses published file sizes in GB. Its bars compare a download with the selected capacity. Actual runtime memory depends on the engine, cache, precision, context and other work on the computer. Each file links to its source. Verify the sizes, engine requirements and hardware links again when updating the guides in `site/discovery/`. Keep hardware guides outside the measured-results directory in the Performance UI.
+
 ## Studio performance views
 
 Run `python site/build.py --studio-performance` after changing the performance JS or CSS, or refreshing the published Studio pages. This standalone step reads the display values already in `docs/` and needs no measurement archive. It leaves the static pages readable without JavaScript. The normal full build targets the older project-site layout.

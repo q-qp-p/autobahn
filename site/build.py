@@ -283,5 +283,7 @@ if __name__ == "__main__":
         if args.studio:
             import studio
             studio.build(OUT)
+            import discovery
+            discovery.build(OUT)
     else:
         main()

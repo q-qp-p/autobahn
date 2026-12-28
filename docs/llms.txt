@@ -2,10 +2,9 @@
 
 > Autobahn makes your computer the most productive local AI workstation.
 
-Autobahn is a complete, privacy-focused local AI infrastructure that runs on your own computers. It selects, installs, and tunes the fastest AI inference engine and model for your hardware (including Strata, Basalt, Splash, and llama.cpp) and keeps optimizing your setup as better engines and models ship. Other programs can use it as an AI server, and your computers and phone connect to it over an encrypted private network. Assistants and workflows are built in.
+Autobahn sets up local AI models and inference engines on Windows, macOS and Linux. Other apps can use a model through its local server.
 
-- Full-stack optimization: tuned from inference engine and memory budget up to the desktop app, agents, and model-adapted agent harnesses so every model runs fast and reliably on your GPU.
-- Multi-engine automatic setup: picks the fastest engine for your graphics card (for example Strata, Basalt, Splash, or llama.cpp) and updates it in-app.
+- Available engines depend on the hardware, operating system and model.
 - Built-in agents and automation: chat, mail, calendar, documents, browser workflows, scheduled tasks, and hundreds of connected services.
 - Privacy first: local models run on your own computer and conversations stay on your device. No usage counts or hardware details leave on their own.
 - Continuous improvement: benchmarks and contributions from the community help Autobahn recommend the AI models that get more done in less time on your computer.
@@ -41,7 +40,7 @@ Autobahn is a complete, privacy-focused local AI infrastructure that runs on you
 - [How to install Strata on a Mac](https://autolocal.app/guides/install-strata-mac/): You can install Strata with the dmg file from its latest release. It needs an M1 chip or newer and macOS 15 or newer.
 - [How to install Basalt on Windows and Linux](https://autolocal.app/guides/install-basalt-windows-linux/): This guide describes every step for NVIDIA RTX 50 cards. Autobahn can also install the best engine for your PC in one click.
 - [What is Loyal 6GB?](https://autolocal.app/guides/loyal-6gb-explained/): Loyal 6GB is a language model with 27 billion parameters in a 6.16 GB file. It needs a patched version of llama.cpp.
-- [What is Autobahn?](https://autolocal.app/guides/what-is-autobahn/): Autobahn is your own private AI infrastructure. It installs the best AI model and the fastest engine for your hardware and keeps improving them. All your computers, your phone and your other programs can use this AI over a private network. The built-in assistants draft your emails, fill in forms and work with your files.
+- [What is Autobahn?](https://autolocal.app/guides/what-is-autobahn/): Autobahn is your own private AI infrastructure. It recommends a model and an engine for your hardware. All your computers, your phone and your other programs can use this AI over a private network. The built-in assistants draft your emails, fill in forms and work with your files.
 - [What can local AI do?](https://autolocal.app/guides/what-can-local-ai-do/): Local AI can draft your emails, plan your day, fill in forms, work with your documents and run repeated tasks on a schedule. The AI model runs on your own computer.
 - [What does a personal AI assistant do?](https://autolocal.app/guides/personal-assistant/): A personal AI assistant plans your day, drafts your emails and fills in your forms. It works with your files and accounts, and it remembers what you tell it.
 - [Can local AI read my documents?](https://autolocal.app/guides/documents/): Yes. Local AI can sum up a report, explain a passage and find dates and amounts. Your file stays on your computer.
@@ -53,12 +52,12 @@ Autobahn is a complete, privacy-focused local AI infrastructure that runs on you
 - [How good are local AI answers?](https://autolocal.app/guides/quality/): Local AI models are good at everyday writing, summaries, explanations and code. The largest cloud models are still better at very difficult problems.
 - [Can local AI work with long documents?](https://autolocal.app/guides/context/): Yes. The memory of your computer determines how many pages the AI can read at one time. Autobahn sets this up for your hardware automatically.
 - [How fast is local AI?](https://autolocal.app/guides/speed/): On a good gaming laptop, modern AI models write faster than you can read. Most laptops with a dedicated graphics card are fast enough for everyday work.
-- [Can my computer run local AI?](https://autolocal.app/guides/hardware-fit/): Most laptops with a dedicated graphics card run modern AI models well. Autobahn also finds a suitable model for smaller computers.
+- [Can my computer run local AI?](https://autolocal.app/guides/hardware-fit/)
 - [How does Autobahn set up AI?](https://autolocal.app/guides/setup/): Autobahn installs the best engine and the best AI model for your PC in one click and keeps both up to date.
 
 ## Measurements
 
-- [Benchmarks](https://autolocal.app/benchmarks/): speed and math accuracy by model and graphics card
+- [Benchmarks](https://autolocal.app/benchmarks/): historical speed results from 20 December 2026 predate a timing correction in v0.1.15
 - [Method](https://autolocal.app/benchmarks/method/)
 - [Models](https://autolocal.app/models/)
 - [Hardware](https://autolocal.app/hardware/)
@@ -79,3 +78,16 @@ Autobahn is a complete, privacy-focused local AI infrastructure that runs on you
 - [Strata and llama.cpp](https://autolocal.app/compare/strata-vs-llama-cpp/): Strata runs large models on consumer graphics cards. llama.cpp supports more models and more chips.
 - [Basalt and Strata](https://autolocal.app/compare/basalt-vs-strata/): Basalt is built for NVIDIA RTX 50 cards. Strata also supports older NVIDIA cards, AMD, Intel and Macs.
 - [Splash and llama.cpp](https://autolocal.app/compare/splash-vs-llama-cpp/): Splash is a fast engine for Macs with an M3 chip or newer. llama.cpp supports more models and older Macs.
+
+## Choosing local hardware
+
+- [How Autobahn runs AI on your computer](https://autolocal.app/engine/)
+- [Local AI with 6 GB of VRAM](https://autolocal.app/hardware/6gb-vram/)
+- [Local AI with 8 GB of VRAM](https://autolocal.app/hardware/8gb-vram/)
+- [Local AI with 12 GB of VRAM](https://autolocal.app/hardware/12gb-vram/)
+- [Local AI with 16 GB of VRAM](https://autolocal.app/hardware/16gb-vram/)
+- [Local AI with 24 GB of VRAM](https://autolocal.app/hardware/24gb-vram/)
+- [Local AI on an RTX 3060](https://autolocal.app/hardware/rtx-3060/)
+- [Local AI on an RTX 4090](https://autolocal.app/hardware/rtx-4090/)
+- [Local AI on an M4 Mac](https://autolocal.app/hardware/apple-m4/)
+- [Local AI without a graphics card](https://autolocal.app/hardware/cpu-only/)
