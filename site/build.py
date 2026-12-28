@@ -279,10 +279,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.studio or args.studio_performance:
         import performance
-        performance.build(OUT)
+        rows = performance.build(OUT)
         if args.studio:
             import studio
-            studio.build(OUT)
+            studio.build(OUT, rows)
             import discovery
             discovery.build(OUT)
     else:

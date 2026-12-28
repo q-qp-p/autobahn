@@ -5,6 +5,7 @@ import re
 from html import escape
 from pathlib import Path
 
+import discovery
 import studio_articles
 
 
@@ -69,7 +70,19 @@ def metadata(head, description, links):
     return before + tag + encoded + end + after
 
 
-def build(out):
+def score_rows(rows):
+    """Use like-for-like math results. The older speeds have an unresolved timing issue."""
+    sample = [r for r in rows if r["device"] == "rtx-5090-laptop" and r["accuracy"] is not None]
+    if not sample:
+        raise ValueError("Check the homepage benchmark example against the public results")
+    return "\n".join(
+        f'<tr><th scope="row"><a href="/benchmarks/{escape(r["id"])}/">{escape(r["model"])}</a></th>'
+        f'<td>{r["accuracy"]:.1f}%</td></tr>'
+        for r in sorted(sample, key=lambda r: r["accuracy"], reverse=True)
+    )
+
+
+def build(out, rows):
     for name, description in DESCRIPTIONS.items():
         route = "" if name == "home" else name
         path = out / route / "index.html"
@@ -83,6 +96,11 @@ def build(out):
             content, links = guide_directory(out)
         else:
             content = (SOURCE / f"{name}.html").read_text(encoding="utf-8").strip()
+        if name == "home":
+            content = content.replace("<!-- model-picker -->", discovery.model_picker(embedded=True))
+            content = content.replace("<!-- score-rows -->", score_rows(rows))
+            if discovery.ASSETS not in head:
+                head = head.replace("</head>", discovery.ASSETS + "</head>")
         head = metadata(head, description, links)
         head = head.replace("<body>", '<body class="studio-page">')
         if STYLESHEET not in head:

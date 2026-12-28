@@ -119,3 +119,4 @@ def build(out):
     for path, page in pages.items():
         path.write_text(page, encoding="utf-8", newline="\n")
     print(f"Built {len(rows)} public results and {len(pages)} Studio pages.")
+    return rows
