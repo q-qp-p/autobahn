@@ -11,7 +11,7 @@
 <p align="center"><a href="https://autolocal.app/"><strong>Visit the Autobahn website</strong></a></p>
 
 <p align="center">
-  Get things done on your machine, powered by the fastest AI inference engine on Windows, macOS and Linux.
+  Run AI on Windows, macOS and Linux. Autobahn selects a model and inference engine for your hardware.
 </p>
 
 <p align="center">
@@ -43,6 +43,8 @@ Download from the [Releases page](https://github.com/tebjan/autobahn/releases).
 
 New here? Read [What is Autobahn?](https://autolocal.app/guides/what-is-autobahn/) to see how the app works and what it does for you.
 
+[Check your hardware](https://autolocal.app/guides/hardware-fit/) · [How Autobahn runs AI](https://autolocal.app/engine/) · [Compare benchmark results](https://autolocal.app/benchmarks/)
+
 ## Easy, helpful and productive
 
 A complete workstation and local AI provider, tuned for your hardware and ready in minutes.
@@ -51,16 +53,11 @@ A complete workstation and local AI provider, tuned for your hardware and ready 
 
 <img src="assets/autobahn-no-speed-limit-sign.svg" alt="Autobahn sign: end of all speed limits" height="64">
 
-After installation, Autobahn scans your machine, picks the
-best models it can run and downloads everything optimized for your hardware. And the best thing: it gets faster every week.
+Autobahn checks your hardware and recommends a model. Choose one to download it and set up the engine.
 
 ## Continuous optimization
 
-Autobahn began as a week of tuning GPU kernels on a laptop, until 8 coding agents ran on it in parallel with over 700 tok/s. We have
-programmed GPUs for over two decades and tune every kernel by hand.
-
-Additionally, our optimization agents work on the engine around the clock. They write new GPU kernels from our research
-and an optimization concept no one else has. Each new release improves speed, memory and accuracy.
+Autobahn lets you install new models and engine updates in the app. You can compare models on the same computer using the built-in benchmark.
 
 ## Alpha testing
 
