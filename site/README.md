@@ -4,7 +4,7 @@ The public website is generated into `docs/` from this folder. Run `python site/
 
 ## Studio pages
 
-Run `python site/build.py --studio` to rebuild the Studio pages and performance views using the checked-in public data. Edit the page content and styles in `site/studio/` and the descriptions in `site/studio.py`. The renderer reuses the existing Studio document head, navigation, footer and theme in `docs/`. To update the benchmark instructions or measurement notes, edit the corresponding template in `site/benchmarks/`.
+Run `python site/build.py --studio` to rebuild the Studio pages and performance views using the checked-in public data. Edit the page content and styles in `site/studio/` and the descriptions in `site/studio.py`. The renderer reuses the existing Studio document head, navigation, footer and theme in `docs/`. The shared header, responsive widths and selected controls live in `site/studio/studio.css`. To update the benchmark instructions or measurement notes, edit the corresponding template in `site/benchmarks/`.
 
 ## Studio performance views
 

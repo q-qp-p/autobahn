@@ -84,9 +84,11 @@ def build(out):
         head = head.replace("<body>", '<body class="studio-page">')
         if STYLESHEET not in head:
             head = head.replace("</head>", STYLESHEET + "\n</head>")
-        if name == "get" and INSTALLER not in head:
-            head = head.replace("</head>", INSTALLER + "\n</head>")
+        if name == "get":
+            head = head.replace('<a class="btn" href="/get/">Get Autobahn</a>', '')
+            if INSTALLER not in head:
+                head = head.replace("</head>", INSTALLER + "\n</head>")
         path.write_text(head + content + foot, encoding="utf-8", newline="\n")
 
-    for asset in ("studio-pages.css", "installer.js"):
+    for asset in ("studio.css", "studio-pages.css", "installer.js"):
         (out / "assets" / asset).write_bytes((SOURCE / asset).read_bytes())

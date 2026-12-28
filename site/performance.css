@@ -1,17 +1,13 @@
 /* Use the public Studio theme and the same speed scale across filters. */
 :root {
-  scrollbar-gutter:stable;
   --font-ui:"DM Sans",system-ui,sans-serif;
   --rule:color-mix(in srgb,var(--fg) 11%,var(--raised));
   --wash:color-mix(in srgb,var(--fg) 4%,var(--raised));
   --bar:#71cddd; --second:#46565c;
   --paper-hover:color-mix(in srgb, var(--ice) 14%, var(--raised));
   --dark-button:var(--fg); --dark-button-ink:var(--bg);
-  --base-width:1420px;
 }
 :root[data-theme=dark] {--bar:var(--ice);--second:#b8c5cb;--dark-button:var(--ice);--dark-button-ink:var(--coal)}
-.site {max-width:var(--base-width);--pad:clamp(20px,4.7vw,72px)}
-.top {border-bottom:1px solid var(--line);min-height:78px}
 .performance {min-height:calc(100svh - 11.5rem);padding-bottom:54px;font-variant-numeric:tabular-nums}
 .performance :is(button,input,select,summary,a):focus-visible {outline:2px solid var(--pop);outline-offset:3px}
 .performance button,.performance select {font-family:var(--font-ui)}
@@ -220,8 +216,6 @@
   .gpu {gap:6px}
 }
 @media(max-width:965px) {
-  .site {--pad:clamp(16px,3.8vw,40px)}
-  .top {min-height:70px}
   .matrix .col-model {width:32%}
   .matrix .col-hardware {display:none}
   .matrix .stack-gpu {display:block;font-size:11.5px;line-height:1.35;letter-spacing:-.01em}
@@ -241,7 +235,6 @@
   .row-info dl,.single-info dl {grid-template-columns:1fr 1fr;gap:12px}
 }
 @media(max-width:760px) {
-  .top {min-height:64px}
   .perf-title {align-items:start;gap:15px;flex-direction:column;margin:26px 0 18px}
   .perf-title h1 {font-size:34px}
   .perf-title p {margin-top:7px}
@@ -279,7 +272,6 @@
   .context-actions button {margin:0}
 }
 @media(max-width:649px) {
-  .site {--pad:clamp(13px,4vw,25px)}
   .performance {padding-bottom:30px}
   .perf-title h1 {font-size:clamp(28px,7vw,34px)}
   .perf-tabs {justify-content:space-between;gap:8px}
@@ -365,7 +357,6 @@
 
 /* Keep the six measurements together on short laptop screens. */
 @media(min-width:966px) and (max-height:820px) {
-  .top {min-height:68px}
   .perf-title {margin:25px 0 14px}
   .perf-title h1 {font-size:40px}
   .perf-title p {margin-top:6px}
