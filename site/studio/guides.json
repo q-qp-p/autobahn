@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Getting started",
+    "icon": "M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14",
+    "links": {
+      "hardware-fit": "Can my computer run local AI?",
+      "setup": "How does Autobahn set up my first model?",
+      "what-is-autobahn": "What is Autobahn?",
+      "cost": "What does local AI cost?",
+      "privacy": "Is local AI private?"
+    }
+  },
+  {
+    "title": "Using Autobahn",
+    "icon": "M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Zm2 5h10M7 13h6",
+    "links": {
+      "what-can-local-ai-do": "Everyday uses for local AI",
+      "personal-assistant": "Planning your day with an assistant",
+      "documents": "Finding dates and amounts in documents",
+      "writing": "Turning notes into a draft",
+      "learning": "Making practice questions from your notes",
+      "coding": "Writing and editing code"
+    }
+  },
+  {
+    "title": "Hardware and performance",
+    "icon": "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
+    "links": {
+      "which-local-ai-engine": "Which engine works with my graphics card?",
+      "speed": "How fast is local AI?",
+      "quality": "How good are local AI answers?",
+      "context": "How much of a document fits in memory?",
+      "loyal-6gb-explained": "What is Loyal 6GB?"
+    }
+  },
+  {
+    "title": "Advanced installation",
+    "icon": "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 5 3 3-3 3m6 0h4",
+    "links": {
+      "install-with-ai-agent": "Autobahn with a coding agent",
+      "install-strata-mac": "Strata on macOS",
+      "install-strata-windows": "Strata on Windows",
+      "install-strata-linux": "Strata on Linux",
+      "install-basalt-windows-linux": "Basalt on Windows and Linux"
+    }
+  }
+]
