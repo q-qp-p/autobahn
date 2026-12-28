@@ -7,7 +7,7 @@
   </a>
 </h1>
 
-<p align="center">Autobahn makes your computer the most productive local AI workstation.</p>
+<h3 align="center">Autobahn makes your computer the most productive local AI workstation.</h3>
 
 <p align="center">
   Run local LLMs on Windows, macOS and Linux.<br>
