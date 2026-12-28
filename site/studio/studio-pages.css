@@ -78,3 +78,67 @@
   .opening-copy .note {display:block;margin:9px 0 0;max-width:none}
   .demo-options button {font-size:11.5px}
 }
+
+/* Downloads and setup */
+.setup-layout {max-width:1080px;margin:clamp(55px,6.9vw,100px) auto 0;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:clamp(38px,6vw,95px);min-height:calc(100svh - 365px)}
+.installer {min-width:0}
+.app-mark {width:74px;border-radius:19px;margin-bottom:24px}
+.installer h1 {font-size:clamp(40px,4.2vw,60px);letter-spacing:-.057em;font-weight:500;line-height:1.05}
+.install-options {margin:28px 0 0}
+.install-options>.btn,.install-options>p>.btn {border-radius:9px;min-width:175px;background:var(--ice);color:var(--coal);min-height:50px;padding:13px 22px;font-size:16px}
+.install-options .btn:hover {background:color-mix(in srgb,var(--ice) 65%,white);color:var(--coal)}
+.install-options .package-info,.install-options>p+p {margin-top:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.release-meta {margin:27px 0 0;display:flex;align-items:baseline;gap:25px;font-size:14px;font-weight:500;position:relative}
+.release-meta>a {color:var(--pop)}
+.release-meta>a:hover {text-decoration:underline}
+.installer summary {display:flex;align-items:center;cursor:pointer;list-style:none}
+.installer summary::-webkit-details-marker {display:none}
+.installer summary:hover {color:var(--pop)}
+.other-systems summary {gap:10px;min-height:32px}
+.other-systems summary::after {content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin-top:-3px}
+.other-systems[open] summary::after {transform:rotate(225deg);margin:3px 0 0}
+.other-systems[open] {width:100%}
+.other-systems[open]+a {position:absolute;right:0;top:5px}
+.packages {margin-top:14px;border-top:1px solid var(--line)}
+.file {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 3px;border-bottom:1px solid var(--line)}
+.file:is(:hover,:focus-visible) {text-decoration:none;color:var(--pop)}
+.file span {color:var(--muted);display:block;font-size:13px;margin-top:2px}
+.file strong {font-weight:500;font-size:15px}
+.file svg {width:18px;color:var(--pop)}
+.agent-install {margin-top:27px;border-top:1px solid var(--line);font-size:15px}
+.agent-install summary {min-height:60px;font-weight:500;gap:11px}
+.agent-install summary svg:last-child {width:16px;margin-left:auto}
+.agent-install[open] summary svg:last-child {transform:rotate(90deg)}
+.agent-install p {font-size:14px;margin-bottom:10px}
+.agent-install .code pre {font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;padding-top:46px}
+.install-help {border-left:1px solid var(--line);padding-left:clamp(36px,5vw,80px)}
+.install-help h2 {font-size:clamp(27px,2.5vw,36px);letter-spacing:-.045em;margin-bottom:34px}
+.install-help h3 {font-size:17px;font-weight:600;letter-spacing:-.025em}
+.install-help .steps li {padding-left:42px}
+.install-help .steps li+li {margin-top:23px}
+.install-help .steps li::before {background:var(--raised);box-shadow:0 0 0 1px var(--line);font-size:13px;width:26px;height:26px}
+.install-help p {font-size:15px;color:var(--ink);margin-top:5px;line-height:1.55}
+.requirements {display:flex;gap:17px;border-top:1px solid var(--line);padding-top:22px;margin-top:32px}
+.requirements>svg {width:24px;height:24px;flex-shrink:0;color:var(--pop)}
+.requirements a {font-weight:500;color:var(--pop);display:inline-flex;align-items:center;gap:8px}
+.requirements a svg {width:16px;flex-shrink:0}
+.requirements p {font-size:14px;color:var(--muted)}
+@media(max-width:930px) {
+  .setup-layout {gap:30px}
+  .installer h1 {font-size:39px}
+  .install-help {padding-left:30px}
+  .install-help h2 {font-size:27px;margin-bottom:26px}
+}
+@media(max-width:760px) {
+  .setup-layout {grid-template-columns:minmax(0,1fr)}
+  .setup-layout {margin-top:32px;gap:6px}
+  .app-mark {margin-bottom:18px;width:62px;border-radius:16px}
+  .install-options {margin-top:20px}
+  .release-meta {margin-top:18px}
+  .agent-install {margin-top:18px}
+  .install-help {border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:30px}
+  .install-help h2 {font-size:26px;margin-bottom:23px}
+}
+@media(max-width:365px) {
+  .installer h1 {font-size:34px}
+}
