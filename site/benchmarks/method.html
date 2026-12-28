@@ -4,8 +4,8 @@
   <header class="scene head slim">
     <img alt="A sunlit oak desk with a monitor, keyboard and lamp by a window" data-photo="workstation" fetchpriority="high" height="1000" sizes="(max-width: 1512px) 92vw, 1360px" src="/assets/workstation-small.webp" srcset="/assets/workstation-small.webp 900w, /assets/workstation.webp 1500w" style="object-position:50% 40%" width="1500">
     <div class="scene-copy">
-      <h1>How we measure</h1>
-      <p>We time how fast each model reads a long document and writes an answer. We test math accuracy separately.</p>
+      <h1>How we test</h1>
+      <p>We measure how fast a model reads and writes. We test math separately.</p>
     </div>
   </header>
   <section class="section evidence-section">
@@ -15,14 +15,21 @@
       <a class="btn quiet" href="/benchmarks/start/">Benchmark my computer</a>
     </section>
     <div class="prose">
-      <h2>Speed on long documents</h2>
-      <p>Each row shows one model on one graphics card. Our latest speed tests use documents of roughly 16,000 tokens and run one request at a time.</p>
-      <p>Input speed tells you how fast the model reads the document. Answer speed tells you how fast it writes back. We measure both in tokens per second. A token can be a word or part of one.</p>
-      <p>Open a result to see the engine, test date and number of runs. The reports don’t specify the output limit or how the runs were combined. Weight precision can vary between models.</p>
+      <h2 id="timing">Why the speeds may be too high</h2>
+      <p>A timing error inflated some older results. It may also have affected the six tests we ran on 20 December 2026. Since <a href="https://github.com/tebjan/autobahn/releases/tag/v0.1.15">v0.1.15</a>, the benchmark uses the engine’s own timer and token count.</p>
+      <h2>Reading and writing speed</h2>
+      <p>Each row pairs a model with a graphics card. We sent one request at a time, each with about 16,000 tokens. A token can be a word or part of one.</p>
+      <p>Input speed tells you how fast the model reads. Answer speed tells you how fast it writes. Both use tokens per second.</p>
+      <details>
+        <summary>What the reports include</summary>
+        <p>Open a row for the date, workload and number of runs. The December reports name Autobahn but omit the underlying engine, its version, weight precision, output limit and how we combined runs.</p>
+      </details>
       <h2>Math accuracy</h2>
-      <p>The desktop benchmark tests speed. For math, we report the percentage of problems the model solved correctly on GSM8K, a set of grade school math problems. “Not measured” means we have no score for that result.</p>
-      <h2>Other workloads</h2>
-      <p>The broader test suite covers conversation, writing, code editing and structured answers. Input bands include 512, 4K and 16K tokens. The suite can run 1, 2, 4, 6, 8 or 16 requests at once, depending on the test and the computer.</p>
+      <p>This score shows how many grade school math problems the model solved correctly on the GSM8K test, as a percentage.</p>
+      <details>
+        <summary>Other workloads</summary>
+        <p>We also test conversation, writing, code edits and structured replies. Tests use 512, 4K or 16K input tokens with 1, 2, 4, 6, 8 or 16 requests at once, depending on the computer.</p>
+      </details>
     </div>
   </section>
 </main>

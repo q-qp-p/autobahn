@@ -52,14 +52,22 @@
   const method = `<a href="/benchmarks/method/">${icon('book')}How we test</a>`;
   const summaries = [
     ['Answer speed','How many tokens the model writes per second. A token can be a word or part of one.'],
-    ['Input speed','How many tokens the model reads per second. This matters most with long documents.'],
-    ['Math accuracy','The percentage of GSM8K math problems the model solved correctly. “Not measured” means we have no score.']
+    ['Input speed','Tokens read per second. This matters most for long documents.'],
+    ['Math accuracy','The percentage of GSM8K math problems the model solved. “Not measured” means no score is available.']
   ];
-  const info = `<details class="definitions"><summary>${icon('info')}How to read these results${icon('more')}</summary>
+  const info = `<details class="definitions"><summary>${icon('info')}What the numbers mean${icon('more')}</summary>
     <dl>${summaries.map(([label,copy])=>`<div><dt>${label}</dt><dd>${copy}</dd></div>`).join('')}</dl>${method}</details>`;
 
   // Read guides and independent reports from their original public pages. Keep
   // ordinary links and fall back to the static page when a request fails.
+  // Route changes keep the same navigation. Restore the destination's head
+  // from its static HTML, including on Back and Forward. Filters share its canonical URL.
+  const metaSelector = [
+    'link[rel="canonical"]', 'meta[name="description"]', 'meta[property^="og:"]',
+    'meta[name^="twitter:"]', 'script[type="application/ld+json"]'
+  ].join(',');
+  const readHead = doc => Array.from(doc.head.querySelectorAll(metaSelector), node => node.cloneNode(true));
+  const heads = new Map([[routeOf(location), readHead(document)]]);
   const source = new Map([[routeOf(location), shell.cloneNode(true)]]);
   async function publishedPage(path) {
     if (!source.has(path)) {
@@ -69,6 +77,7 @@
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
       const body = doc.querySelector('#main');
       if (!body) throw new Error('Missing page content');
+      heads.set(path, readHead(doc));
       source.set(path,body);
     }
     return source.get(path).cloneNode(true);
@@ -97,8 +106,7 @@
     try {
       if (!panel && path === 'compare') {
         [original, overview] = await Promise.all([publishedPage(path), publishedPage('compare/local-ai-engines')]);
-      } else if (!panel && (section === 'compare' || (detail && section === 'models') ||
-                 ['start','method'].includes(detail))) {
+      } else if (!panel) {
         original = await publishedPage(path);
       }
       if (serial !== request) return;
@@ -108,9 +116,13 @@
         node.tabIndex = -1;
         panel = {node, search:url.search};
         // Mount off screen, so a failed enhancement leaves the public page intact.
-        mountView(node, path, url.searchParams, original || source.get(path)?.cloneNode(true),
+        const content = original || source.get(path)?.cloneNode(true);
+        const notes = content?.querySelector('.result-notes');
+        notes?.remove();
+        mountView(node, path, url.searchParams, content,
                   overview || source.get('compare/local-ai-engines')?.cloneNode(true));
         if (!node.childElementCount) throw new Error('No matching result');
+        if (notes) node.prepend(notes);
         panels.set(path, panel);
       }
     } catch {
@@ -123,6 +135,10 @@
     if (!shell.contains(view)) {
       shell.classList.add('performance');
       shell.replaceChildren(header,tabs,view);
+    }
+    if (action !== 'initial') {
+      document.head.querySelectorAll(metaSelector).forEach(n => n.remove());
+      document.head.append(...heads.get(path).map(node => node.cloneNode(true)));
     }
     document.title = titles[path];
     document.documentElement.dataset.page = path + '/';
@@ -247,7 +263,7 @@
       return;
     }
     function conditions(r) {
-      return [['Engine',r.engine],['Measured',dated(r)],['Workload',r.workload],['Speed test',r.repeats]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+      return [['Engine',r.engine],['Measured',dated(r)],['Workload',r.workload],['Speed test',r.repeats],['Engine version','Unreported'],['Quantization','Unreported']].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
     }
 
     const keys=Object.keys(metrics);
@@ -298,6 +314,7 @@
     function context(r) {
       return `<div class="row-info"><p>${gpuIcon(r)}<strong>${esc(r.hardware)}</strong> ${esc(r.note)}</p><dl>${conditions(r)}</dl>
         <div class="context-actions"><a href="/benchmarks/${r.id}/">Full result ${icon('arrow')}</a>
+        <a href="/models/${r.name}/">Model details</a><a href="/hardware/${r.device}/">Hardware details</a>
         ${rows.length > 1 ? `<button data-compare="${r.id}">${icon('compare')}Compare this result</button>` : ''}</div></div>`;
     }
     function table(rs) {
@@ -395,7 +412,7 @@
       dlg.innerHTML=`<div class="vs-title"><h2 id="compare-heading">Compare results</h2>${iconButton('Close comparison','close','id="dismiss"')}</div>
         <div class="choices">${choices.join('')}</div>
         <div class="comparison-output"></div>
-        <div class="vs-bottom">${method}</div>`;
+        <div class="vs-bottom"><small>A timing error may have inflated these speeds.</small>${method}</div>`;
       main.append(dlg);
       const [left,right]=dlg.querySelectorAll('select');
       function update(){

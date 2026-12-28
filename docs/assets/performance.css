@@ -202,6 +202,9 @@
 #perf-view .evidence-section {margin-top:25px}
 .single-info dl {border-block:1px solid var(--line);padding:20px 0;margin:20px 0}
 .perf-article .section {margin-top:24px}
+.prose details summary {font-weight:500;cursor:pointer;line-height:1.55}
+.prose details summary:hover {color:var(--pop)}
+.prose details p {margin-top:.55em}
 @media(min-width:1450px) {
   .matrix .sample :is(td,th) {height:68px}
   .sample th button,.figure,.gpu {font-size:16px}
@@ -379,4 +382,24 @@
 
 @media(max-width:365px) {
   .filter-row .mobile-sort label {font-size:0}
+}
+
+/* Timing disclosures stay next to the figures at every screen size. */
+.timing-note {margin:17px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+.timing-note a,.hardware-paths a {color:var(--pop);font-weight:500}
+.timing-note a {margin-left:4px;text-decoration:underline;text-decoration-color:var(--line)}
+.hardware-paths {display:flex;align-items:center;justify-content:space-between;gap:18px 40px;flex-wrap:wrap;margin:30px 0 22px;padding-bottom:24px;border-bottom:1px solid var(--line);font-size:15px}
+.hardware-paths h2 {margin-bottom:7px;font-size:clamp(23px,2.2vw,32px)}
+.guide-shortcuts {display:flex;gap:6px 21px;flex-wrap:wrap}
+.guide-shortcuts span {flex-basis:100%;font-size:14px;color:var(--muted)}
+.hardware-paths a:hover {text-decoration:underline}
+.vs-bottom {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
+.vs-bottom small {font-size:13px;color:var(--muted)}
+@media (min-width:980px) {
+  .row-info dl,.single-info dl {grid-template-columns:repeat(6,auto)}
+}
+@media (max-width:620px) {
+  .timing-note {font-size:13px}
+  .hardware-paths {margin:22px 0 18px;padding-bottom:17px;font-size:14px}
+  .guide-shortcuts {gap:6px 15px}
 }

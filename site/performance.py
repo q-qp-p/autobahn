@@ -48,6 +48,36 @@ def measurement(key, body, devices):
                 repeats=fields["Speed test"])
 
 
+def reference_links(route, page):
+    """Keep these links available in both the static and the enhanced view."""
+    page = re.sub(r"<!--studio-note-->.*?<!--/studio-note-->", "", page, flags=re.S)
+    section, _, detail = route.partition("/")
+    if section == "compare" or detail in {"method", "start"}:
+        return page
+    descriptions = {
+        "hardware": "See which models to try on your computer. Compare graphics cards in the December tests. Some speeds may be too high.",
+        "models": "Compare local models by hardware, input speed and math accuracy. The December speed tests predate a timing correction.",
+        "benchmarks": "Compare local AI models by graphics card or test your own computer. Some December results may overstate speed.",
+    }
+    if route in descriptions:
+        previous = re.search(r'<meta name="description" content="([^"]+)">', page)
+        if previous:
+            page = page.replace(previous[1], descriptions[route])
+    banner = ""
+    if route == "hardware":
+        banner = (
+            '<div class="hardware-paths"><div><h2>Can my computer run local AI?</h2>'
+            '<a class="finder-link" href="/guides/hardware-fit/">Check model sizes</a></div>'
+            '<div class="guide-shortcuts"><span>Hardware guides</span>'
+            '<a href="/hardware/rtx-3060/">RTX 3060</a><a href="/hardware/rtx-4090/">RTX 4090</a>'
+            '<a href="/hardware/apple-m4/">Apple M4</a><a href="/hardware/cpu-only/">CPU only</a></div></div>'
+        )
+    warning = ('<aside class="timing-note">Speeds from 20 Dec 2026 may be too high. '
+               '<a href="/benchmarks/method/">What changed</a></aside>')
+    note = f'<!--studio-note--><div class="result-notes">{banner}{warning}</div><!--/studio-note-->'
+    return re.sub(r'(<nav class="section-nav"[^>]*>.*?</nav>)', lambda m:m[1]+note, page, count=1, flags=re.S)
+
+
 def build(out):
     files = {path.parent.relative_to(out).as_posix(): path
              for topic in TOPICS for path in sorted((out / topic).rglob("index.html"))
@@ -76,7 +106,7 @@ def build(out):
             if "models/" + row["name"] not in files:
                 raise ValueError(f"Missing model page for {route}")
             rows.append(row)
-        pages[path] = page.replace(ASSETS, "").replace(STUDIO, STUDIO + ASSETS)
+        pages[path] = reference_links(route, page).replace(ASSETS, "").replace(STUDIO, STUDIO + ASSETS)
     if not rows or not set(TOPICS).issubset(files):
         raise ValueError("Incomplete Studio performance pages")
 

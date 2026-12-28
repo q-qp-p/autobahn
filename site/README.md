@@ -10,6 +10,8 @@ Run `python site/build.py --studio` to rebuild the Studio pages and performance 
 
 Use the full Studio command above to generate these pages. The hardware finder uses published file sizes in GB. Its bars compare a download with the selected capacity. Actual runtime memory depends on the engine, cache, precision, context and other work on the computer. Each file links to its source. Verify the sizes, engine requirements and hardware links again when updating the guides in `site/discovery/`. Keep hardware guides outside the measured-results directory in the Performance UI.
 
+The six December 20 speed records predate the change described in [v0.1.15](https://github.com/tebjan/autobahn/releases/tag/v0.1.15). Before promoting a result, confirm which timer produced it or rerun on equivalent hardware. Record the runner and version, model revision, quantization, power limit, concurrency, prompt and output lengths, repetitions and aggregation. Publish reviewed aggregates only. Compare engines only on matched runs.
+
 ## Studio performance views
 
 Run `python site/build.py --studio-performance` after changing the performance JS or CSS, or refreshing the published Studio pages. This standalone step reads the display values already in `docs/` and needs no measurement archive. It leaves the static pages readable without JavaScript. The normal full build targets the older project-site layout.
