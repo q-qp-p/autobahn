@@ -2,6 +2,10 @@
 
 The public website is generated into `docs/` from this folder. Run `python site/build.py` with Python 3.12 or newer from the repository root, with `AUTOBAHN_WEBSITE_DATA_DIR` set to the required input directory. The static pages, assets and sitemap are checked into the repository so publication needs no dependency installation or build.
 
+## Studio pages
+
+Run `python site/build.py --studio` to rebuild the Studio pages and performance views using the checked-in public data. Edit the page content and styles in `site/studio/` and the descriptions in `site/studio.py`. The renderer reuses the existing Studio document head, navigation, footer and theme in `docs/`. To update the benchmark instructions or measurement notes, edit the corresponding template in `site/benchmarks/`.
+
 ## Studio performance views
 
 Run `python site/build.py --studio-performance` after changing the performance JS or CSS, or refreshing the published Studio pages. This standalone step reads the display values already in `docs/` and needs no measurement archive. It leaves the static pages readable without JavaScript. The normal full build targets the older project-site layout.
